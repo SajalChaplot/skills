@@ -1,0 +1,890 @@
+{
+  "schema_version": "1.3",
+  "decision_id": "review-structure",
+  "context": "design-review",
+  "policy": {
+    "id": "review-workspace",
+    "version": "1.0.0",
+    "digest": "896bfaa75c1218ef5741edadaf9cb3793c9363f1f794be3086d5ec3233020123"
+  },
+  "weights_used": {
+    "scanability": 90,
+    "continuity": 90,
+    "traceability": 85,
+    "control": 80
+  },
+  "project_overrides": {},
+  "ranked_options": [
+    {
+      "id": "workbench",
+      "name": "Connected review workbench",
+      "score": 94.71,
+      "gate": "prototype_and_validate",
+      "gate_reason": "Low-risk reversible hypothesis, but further evidence is needed before commitment.",
+      "assessment": {
+        "evidence_confidence": 0.5,
+        "risk": 0.15,
+        "reversible": true,
+        "action_requires_approval": false,
+        "confidence_rationale": "Direct user feedback supports the problems; design fit remains a hypothesis.",
+        "risk_rationale": "Local reversible review interface with lossless source fallback, no production mutation.",
+        "hard_constraint_violations": [],
+        "unknown_constraints": []
+      },
+      "warnings": [],
+      "rationale": "Lead with visual, choice, reason, trade-off and visible uncertainty.",
+      "tradeoffs": [
+        "Uses more horizontal space; reference must reflow below the artifact on narrow screens.",
+        "A relationship overview is less spatially expressive than the graph concept."
+      ],
+      "assumptions": [
+        "Reviewers need to inspect decisions and compare supporting artifacts repeatedly."
+      ],
+      "reconsider_when": [
+        "Task testing shows lost context or cannot find critical evidence."
+      ],
+      "principle_trace": [
+        {
+          "principle_id": "summary-first",
+          "rule": "Show the visual and a concise decision summary before detailed rationale",
+          "parameters": {
+            "scanability": 1,
+            "traceability": 0.3
+          },
+          "parameter_weights": {
+            "scanability": 90,
+            "traceability": 85
+          },
+          "priority": 115.5,
+          "policy_source_ids": [
+            "feedback",
+            "gov-details"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Lead with visual, choice, reason, trade-off and visible uncertainty.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "preserve-context",
+          "rule": "Keep the current artifact visible when inspecting a supporting or competing artifact",
+          "parameters": {
+            "continuity": 1,
+            "control": 0.5
+          },
+          "parameter_weights": {
+            "continuity": 90,
+            "control": 80
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "feedback",
+            "notion-peek",
+            "linear-peek"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Inspect or compare next to the current artifact; continuous anchors preserve place.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "linked-proof",
+          "rule": "Link each recommendation directly to its supporting evidence, principle and trade-off",
+          "parameters": {
+            "traceability": 1,
+            "continuity": 0.5
+          },
+          "parameter_weights": {
+            "traceability": 85,
+            "continuity": 90
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "existing",
+            "feedback"
+          ],
+          "fit": {
+            "score": 4,
+            "rationale": "Direct source and dependency links connect decisions; full record remains available.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "comparable-alternatives",
+          "rule": "Show alternatives with the same comparison criteria and an inspectable reference",
+          "parameters": {
+            "control": 1,
+            "scanability": 0.4
+          },
+          "parameter_weights": {
+            "control": 80,
+            "scanability": 90
+          },
+          "priority": 116.0,
+          "policy_source_ids": [
+            "feedback",
+            "existing"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Pin arbitrary references and keep feedback tied to the reviewed decision/version.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "name": "Connected artifact map",
+      "score": 65.88,
+      "gate": "prototype_and_validate",
+      "gate_reason": "Low-risk reversible hypothesis, but further evidence is needed before commitment.",
+      "assessment": {
+        "evidence_confidence": 0.5,
+        "risk": 0.15,
+        "reversible": true,
+        "action_requires_approval": false,
+        "confidence_rationale": "Direct user feedback supports the problems; design fit remains a hypothesis.",
+        "risk_rationale": "Local reversible review interface with lossless source fallback, no production mutation.",
+        "hard_constraint_violations": [],
+        "unknown_constraints": []
+      },
+      "warnings": [],
+      "rationale": "Relationship layout competes with first-pass review clarity.",
+      "tradeoffs": [
+        "Strong relationship overview.",
+        "Spatial navigation and accessibility complexity can outweigh daily review value."
+      ],
+      "assumptions": [
+        "Reviewers need to inspect decisions and compare supporting artifacts repeatedly."
+      ],
+      "reconsider_when": [
+        "Task testing shows lost context or cannot find critical evidence."
+      ],
+      "principle_trace": [
+        {
+          "principle_id": "summary-first",
+          "rule": "Show the visual and a concise decision summary before detailed rationale",
+          "parameters": {
+            "scanability": 1,
+            "traceability": 0.3
+          },
+          "parameter_weights": {
+            "scanability": 90,
+            "traceability": 85
+          },
+          "priority": 115.5,
+          "policy_source_ids": [
+            "feedback",
+            "gov-details"
+          ],
+          "fit": {
+            "score": 2,
+            "rationale": "Relationship layout competes with first-pass review clarity.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "preserve-context",
+          "rule": "Keep the current artifact visible when inspecting a supporting or competing artifact",
+          "parameters": {
+            "continuity": 1,
+            "control": 0.5
+          },
+          "parameter_weights": {
+            "continuity": 90,
+            "control": 80
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "feedback",
+            "notion-peek",
+            "linear-peek"
+          ],
+          "fit": {
+            "score": 3,
+            "rationale": "Connections are inspectable, but moving across a board imposes orientation effort.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "linked-proof",
+          "rule": "Link each recommendation directly to its supporting evidence, principle and trade-off",
+          "parameters": {
+            "traceability": 1,
+            "continuity": 0.5
+          },
+          "parameter_weights": {
+            "traceability": 85,
+            "continuity": 90
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "existing",
+            "feedback"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Explicit graph makes links visible.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "comparable-alternatives",
+          "rule": "Show alternatives with the same comparison criteria and an inspectable reference",
+          "parameters": {
+            "control": 1,
+            "scanability": 0.4
+          },
+          "parameter_weights": {
+            "control": 80,
+            "scanability": 90
+          },
+          "priority": 116.0,
+          "policy_source_ids": [
+            "feedback",
+            "existing"
+          ],
+          "fit": {
+            "score": 3,
+            "rationale": "Many-to-many topology helps tracing but adds keyboard and mobile complexity.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dossier",
+      "name": "Continuous dossier",
+      "score": 64.7,
+      "gate": "prototype_and_validate",
+      "gate_reason": "Low-risk reversible hypothesis, but further evidence is needed before commitment.",
+      "assessment": {
+        "evidence_confidence": 0.5,
+        "risk": 0.15,
+        "reversible": true,
+        "action_requires_approval": false,
+        "confidence_rationale": "Direct user feedback supports the problems; design fit remains a hypothesis.",
+        "risk_rationale": "Local reversible review interface with lossless source fallback, no production mutation.",
+        "hard_constraint_violations": [],
+        "unknown_constraints": []
+      },
+      "warnings": [],
+      "rationale": "Summaries reduce scanning burden but full document remains long.",
+      "tradeoffs": [
+        "Lowest navigation learning cost.",
+        "Can become a long scrolling report; weak simultaneous comparison."
+      ],
+      "assumptions": [
+        "Reviewers need to inspect decisions and compare supporting artifacts repeatedly."
+      ],
+      "reconsider_when": [
+        "Task testing shows lost context or cannot find critical evidence."
+      ],
+      "principle_trace": [
+        {
+          "principle_id": "summary-first",
+          "rule": "Show the visual and a concise decision summary before detailed rationale",
+          "parameters": {
+            "scanability": 1,
+            "traceability": 0.3
+          },
+          "parameter_weights": {
+            "scanability": 90,
+            "traceability": 85
+          },
+          "priority": 115.5,
+          "policy_source_ids": [
+            "feedback",
+            "gov-details"
+          ],
+          "fit": {
+            "score": 4,
+            "rationale": "Summaries reduce scanning burden but full document remains long.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "preserve-context",
+          "rule": "Keep the current artifact visible when inspecting a supporting or competing artifact",
+          "parameters": {
+            "continuity": 1,
+            "control": 0.5
+          },
+          "parameter_weights": {
+            "continuity": 90,
+            "control": 80
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "feedback",
+            "notion-peek",
+            "linear-peek"
+          ],
+          "fit": {
+            "score": 2,
+            "rationale": "Jumping between distant sections can still lose the comparison context.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "linked-proof",
+          "rule": "Link each recommendation directly to its supporting evidence, principle and trade-off",
+          "parameters": {
+            "traceability": 1,
+            "continuity": 0.5
+          },
+          "parameter_weights": {
+            "traceability": 85,
+            "continuity": 90
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "existing",
+            "feedback"
+          ],
+          "fit": {
+            "score": 4,
+            "rationale": "Direct anchors preserve inspectable sources.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "comparable-alternatives",
+          "rule": "Show alternatives with the same comparison criteria and an inspectable reference",
+          "parameters": {
+            "control": 1,
+            "scanability": 0.4
+          },
+          "parameter_weights": {
+            "control": 80,
+            "scanability": 90
+          },
+          "priority": 116.0,
+          "policy_source_ids": [
+            "feedback",
+            "existing"
+          ],
+          "fit": {
+            "score": 3,
+            "rationale": "Side-by-side comparison needs an added mechanism.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "disqualified_options": [],
+  "all_option_traces": [
+    {
+      "id": "dossier",
+      "name": "Continuous dossier",
+      "score": 64.7,
+      "gate": "prototype_and_validate",
+      "gate_reason": "Low-risk reversible hypothesis, but further evidence is needed before commitment.",
+      "assessment": {
+        "evidence_confidence": 0.5,
+        "risk": 0.15,
+        "reversible": true,
+        "action_requires_approval": false,
+        "confidence_rationale": "Direct user feedback supports the problems; design fit remains a hypothesis.",
+        "risk_rationale": "Local reversible review interface with lossless source fallback, no production mutation.",
+        "hard_constraint_violations": [],
+        "unknown_constraints": []
+      },
+      "warnings": [],
+      "rationale": "Summaries reduce scanning burden but full document remains long.",
+      "tradeoffs": [
+        "Lowest navigation learning cost.",
+        "Can become a long scrolling report; weak simultaneous comparison."
+      ],
+      "assumptions": [
+        "Reviewers need to inspect decisions and compare supporting artifacts repeatedly."
+      ],
+      "reconsider_when": [
+        "Task testing shows lost context or cannot find critical evidence."
+      ],
+      "principle_trace": [
+        {
+          "principle_id": "summary-first",
+          "rule": "Show the visual and a concise decision summary before detailed rationale",
+          "parameters": {
+            "scanability": 1,
+            "traceability": 0.3
+          },
+          "parameter_weights": {
+            "scanability": 90,
+            "traceability": 85
+          },
+          "priority": 115.5,
+          "policy_source_ids": [
+            "feedback",
+            "gov-details"
+          ],
+          "fit": {
+            "score": 4,
+            "rationale": "Summaries reduce scanning burden but full document remains long.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "preserve-context",
+          "rule": "Keep the current artifact visible when inspecting a supporting or competing artifact",
+          "parameters": {
+            "continuity": 1,
+            "control": 0.5
+          },
+          "parameter_weights": {
+            "continuity": 90,
+            "control": 80
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "feedback",
+            "notion-peek",
+            "linear-peek"
+          ],
+          "fit": {
+            "score": 2,
+            "rationale": "Jumping between distant sections can still lose the comparison context.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "linked-proof",
+          "rule": "Link each recommendation directly to its supporting evidence, principle and trade-off",
+          "parameters": {
+            "traceability": 1,
+            "continuity": 0.5
+          },
+          "parameter_weights": {
+            "traceability": 85,
+            "continuity": 90
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "existing",
+            "feedback"
+          ],
+          "fit": {
+            "score": 4,
+            "rationale": "Direct anchors preserve inspectable sources.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "comparable-alternatives",
+          "rule": "Show alternatives with the same comparison criteria and an inspectable reference",
+          "parameters": {
+            "control": 1,
+            "scanability": 0.4
+          },
+          "parameter_weights": {
+            "control": 80,
+            "scanability": 90
+          },
+          "priority": 116.0,
+          "policy_source_ids": [
+            "feedback",
+            "existing"
+          ],
+          "fit": {
+            "score": 3,
+            "rationale": "Side-by-side comparison needs an added mechanism.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "name": "Connected artifact map",
+      "score": 65.88,
+      "gate": "prototype_and_validate",
+      "gate_reason": "Low-risk reversible hypothesis, but further evidence is needed before commitment.",
+      "assessment": {
+        "evidence_confidence": 0.5,
+        "risk": 0.15,
+        "reversible": true,
+        "action_requires_approval": false,
+        "confidence_rationale": "Direct user feedback supports the problems; design fit remains a hypothesis.",
+        "risk_rationale": "Local reversible review interface with lossless source fallback, no production mutation.",
+        "hard_constraint_violations": [],
+        "unknown_constraints": []
+      },
+      "warnings": [],
+      "rationale": "Relationship layout competes with first-pass review clarity.",
+      "tradeoffs": [
+        "Strong relationship overview.",
+        "Spatial navigation and accessibility complexity can outweigh daily review value."
+      ],
+      "assumptions": [
+        "Reviewers need to inspect decisions and compare supporting artifacts repeatedly."
+      ],
+      "reconsider_when": [
+        "Task testing shows lost context or cannot find critical evidence."
+      ],
+      "principle_trace": [
+        {
+          "principle_id": "summary-first",
+          "rule": "Show the visual and a concise decision summary before detailed rationale",
+          "parameters": {
+            "scanability": 1,
+            "traceability": 0.3
+          },
+          "parameter_weights": {
+            "scanability": 90,
+            "traceability": 85
+          },
+          "priority": 115.5,
+          "policy_source_ids": [
+            "feedback",
+            "gov-details"
+          ],
+          "fit": {
+            "score": 2,
+            "rationale": "Relationship layout competes with first-pass review clarity.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "preserve-context",
+          "rule": "Keep the current artifact visible when inspecting a supporting or competing artifact",
+          "parameters": {
+            "continuity": 1,
+            "control": 0.5
+          },
+          "parameter_weights": {
+            "continuity": 90,
+            "control": 80
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "feedback",
+            "notion-peek",
+            "linear-peek"
+          ],
+          "fit": {
+            "score": 3,
+            "rationale": "Connections are inspectable, but moving across a board imposes orientation effort.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "linked-proof",
+          "rule": "Link each recommendation directly to its supporting evidence, principle and trade-off",
+          "parameters": {
+            "traceability": 1,
+            "continuity": 0.5
+          },
+          "parameter_weights": {
+            "traceability": 85,
+            "continuity": 90
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "existing",
+            "feedback"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Explicit graph makes links visible.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "comparable-alternatives",
+          "rule": "Show alternatives with the same comparison criteria and an inspectable reference",
+          "parameters": {
+            "control": 1,
+            "scanability": 0.4
+          },
+          "parameter_weights": {
+            "control": 80,
+            "scanability": 90
+          },
+          "priority": 116.0,
+          "policy_source_ids": [
+            "feedback",
+            "existing"
+          ],
+          "fit": {
+            "score": 3,
+            "rationale": "Many-to-many topology helps tracing but adds keyboard and mobile complexity.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "workbench",
+      "name": "Connected review workbench",
+      "score": 94.71,
+      "gate": "prototype_and_validate",
+      "gate_reason": "Low-risk reversible hypothesis, but further evidence is needed before commitment.",
+      "assessment": {
+        "evidence_confidence": 0.5,
+        "risk": 0.15,
+        "reversible": true,
+        "action_requires_approval": false,
+        "confidence_rationale": "Direct user feedback supports the problems; design fit remains a hypothesis.",
+        "risk_rationale": "Local reversible review interface with lossless source fallback, no production mutation.",
+        "hard_constraint_violations": [],
+        "unknown_constraints": []
+      },
+      "warnings": [],
+      "rationale": "Lead with visual, choice, reason, trade-off and visible uncertainty.",
+      "tradeoffs": [
+        "Uses more horizontal space; reference must reflow below the artifact on narrow screens.",
+        "A relationship overview is less spatially expressive than the graph concept."
+      ],
+      "assumptions": [
+        "Reviewers need to inspect decisions and compare supporting artifacts repeatedly."
+      ],
+      "reconsider_when": [
+        "Task testing shows lost context or cannot find critical evidence."
+      ],
+      "principle_trace": [
+        {
+          "principle_id": "summary-first",
+          "rule": "Show the visual and a concise decision summary before detailed rationale",
+          "parameters": {
+            "scanability": 1,
+            "traceability": 0.3
+          },
+          "parameter_weights": {
+            "scanability": 90,
+            "traceability": 85
+          },
+          "priority": 115.5,
+          "policy_source_ids": [
+            "feedback",
+            "gov-details"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Lead with visual, choice, reason, trade-off and visible uncertainty.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "preserve-context",
+          "rule": "Keep the current artifact visible when inspecting a supporting or competing artifact",
+          "parameters": {
+            "continuity": 1,
+            "control": 0.5
+          },
+          "parameter_weights": {
+            "continuity": 90,
+            "control": 80
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "feedback",
+            "notion-peek",
+            "linear-peek"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Inspect or compare next to the current artifact; continuous anchors preserve place.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "linked-proof",
+          "rule": "Link each recommendation directly to its supporting evidence, principle and trade-off",
+          "parameters": {
+            "traceability": 1,
+            "continuity": 0.5
+          },
+          "parameter_weights": {
+            "traceability": 85,
+            "continuity": 90
+          },
+          "priority": 130.0,
+          "policy_source_ids": [
+            "existing",
+            "feedback"
+          ],
+          "fit": {
+            "score": 4,
+            "rationale": "Direct source and dependency links connect decisions; full record remains available.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        },
+        {
+          "principle_id": "comparable-alternatives",
+          "rule": "Show alternatives with the same comparison criteria and an inspectable reference",
+          "parameters": {
+            "control": 1,
+            "scanability": 0.4
+          },
+          "parameter_weights": {
+            "control": 80,
+            "scanability": 90
+          },
+          "priority": 116.0,
+          "policy_source_ids": [
+            "feedback",
+            "existing"
+          ],
+          "fit": {
+            "score": 5,
+            "rationale": "Pin arbitrary references and keep feedback tied to the reviewed decision/version.",
+            "evidence_ids": [
+              "designer-feedback",
+              "precedent",
+              "judgment"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "preferred_option": "workbench",
+  "gate": "prototype_and_validate",
+  "selection_status": "agent_selected",
+  "may_continue": true,
+  "evidence": [
+    {
+      "id": "designer-feedback",
+      "claim": "The user reports too much text and disconnected tab-based review.",
+      "kind": "reported",
+      "locator": "User feedback in this conversation, 29 November 2026",
+      "limitations": "Single stakeholder report; no measured completion/time outcomes.",
+      "recorded_at": "2026-11-29"
+    },
+    {
+      "id": "precedent",
+      "claim": "Published Notion side-peek and Linear peek keep related record inspection near the containing view.",
+      "kind": "reported",
+      "locator": "https://www.notion.com/help/views-filters-and-sorts ; https://linear.app/docs/custom-views",
+      "limitations": "Mechanism precedent, not design-review outcome evidence.",
+      "recorded_at": "2026-11-29"
+    },
+    {
+      "id": "judgment",
+      "claim": "Predicted fit of the proposed interaction structures is an authored design judgment.",
+      "kind": "inferred",
+      "locator": "This redesign concept comparison",
+      "limitations": "Needs representative task validation.",
+      "recorded_at": "2026-11-29"
+    }
+  ],
+  "why_others_lost": [
+    {
+      "id": "map",
+      "reason": "Lower estimated fit under approved priorities; see trade-offs",
+      "tradeoffs": [
+        "Strong relationship overview.",
+        "Spatial navigation and accessibility complexity can outweigh daily review value."
+      ]
+    },
+    {
+      "id": "dossier",
+      "reason": "Lower estimated fit under approved priorities; see trade-offs",
+      "tradeoffs": [
+        "Lowest navigation learning cost.",
+        "Can become a long scrolling report; weak simultaneous comparison."
+      ]
+    }
+  ],
+  "near_tie": false,
+  "preference_sensitive": false,
+  "sensitivity_changes": [],
+  "limitations": "Scores and numeric confidence are inspectable heuristics, not measured outcomes or calibrated probabilities. This never authorizes publication or production changes."
+}

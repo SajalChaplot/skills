@@ -1,5 +1,7 @@
 # Shared workflow contracts
 
+> Compatibility scope: this preserves the original evaluator workflow/API. Fixed stage sequences, option counts and HTML-shell requirements below belong to that legacy path. For v1.4 work use root SKILL.md, THINKING_PROTOCOL.md and DESIGN_EVAL_CONTRACT.md. Shared governance distinctions and stable axes remain valid.
+
 ## Sequence, required stage outputs
 
 1. **Context** (`design-context`): `decision_context` with domain, primary job, users (role × familiarity × context), stakeholders, success metrics, constraints, ambiguity, scope, and action type.

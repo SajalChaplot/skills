@@ -1,0 +1,76 @@
+{
+  "quality": {
+    "status": "needs_judgment",
+    "phase": "decision",
+    "suggested_revisit": [],
+    "fixture_only": true,
+    "selection_state": "selected",
+    "findings": [
+      {
+        "code": "missing_reviewer",
+        "severity": "review",
+        "path": "review",
+        "message": "Rendered meaning and fit require a named judgment record"
+      },
+      {
+        "code": "missing_judgment",
+        "severity": "review",
+        "path": "review.checks.behavioral_diversity",
+        "message": "Inspect and record behavioral_diversity against actual artifacts"
+      },
+      {
+        "code": "missing_judgment",
+        "severity": "review",
+        "path": "review.checks.counterfactual_sensitivity",
+        "message": "Inspect and record counterfactual_sensitivity against actual artifacts"
+      },
+      {
+        "code": "missing_judgment",
+        "severity": "review",
+        "path": "review.checks.mechanism_transfer",
+        "message": "Inspect and record mechanism_transfer against actual artifacts"
+      },
+      {
+        "code": "missing_judgment",
+        "severity": "review",
+        "path": "review.checks.mode_composition",
+        "message": "Inspect and record mode_composition against actual artifacts"
+      },
+      {
+        "code": "missing_judgment",
+        "severity": "review",
+        "path": "review.checks.persona_tradeoffs",
+        "message": "Inspect and record persona_tradeoffs against actual artifacts"
+      },
+      {
+        "code": "missing_judgment",
+        "severity": "review",
+        "path": "review.checks.problem_framing",
+        "message": "Inspect and record problem_framing against actual artifacts"
+      }
+    ],
+    "coverage": {
+      "jobs": 2,
+      "personas": 2,
+      "candidates": 2,
+      "behavior_signatures": 2,
+      "lenses": 2
+    },
+    "limitations": [
+      "Structured coverage and declared judgments are not proof of design quality or user comprehension.",
+      "No keyword, icon quota, text ratio or canvas preference determines visual fitness.",
+      "Reviewer identity/independence are declarations, not authenticated security claims.",
+      "Authored walkthroughs are not user tests; reviewed_provisional is not policy or release approval."
+    ]
+  },
+  "policy": {
+    "id": "sample-org",
+    "version": "1.0.0",
+    "digest": "92e18b4175cc25a4b07cf6c196dbddc820b89f98d9de514baf3c5c79118e468b"
+  },
+  "decisions": {},
+  "selected_policy_checks": [],
+  "may_continue": false,
+  "authorization": "No policy amendment, publication or release authority is granted.",
+  "status": "needs_judgment"
+}

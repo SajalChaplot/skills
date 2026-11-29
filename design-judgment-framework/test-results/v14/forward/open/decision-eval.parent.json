@@ -1,0 +1,33 @@
+{
+  "status": "blocked",
+  "phase": "decision",
+  "suggested_revisit": [],
+  "fixture_only": true,
+  "findings": [
+    {
+      "code": "unresolved_refs",
+      "severity": "error",
+      "path": "selection.candidate_ids",
+      "message": "Required references are empty or unresolved"
+    },
+    {
+      "code": "independent_review",
+      "severity": "review",
+      "path": "review",
+      "message": "For a materially new experience obtain independent review or retain an unresolved limitation"
+    }
+  ],
+  "coverage": {
+    "jobs": 4,
+    "personas": 3,
+    "candidates": 3,
+    "behavior_signatures": 3,
+    "lenses": 4
+  },
+  "limitations": [
+    "Structured coverage and declared judgments are not proof of design quality or user comprehension.",
+    "No keyword, icon quota, text ratio or canvas preference determines visual fitness.",
+    "Reviewer identity/independence are declarations, not authenticated security claims.",
+    "Authored walkthroughs are not user tests; reviewed_provisional is not policy or release approval."
+  ]
+}

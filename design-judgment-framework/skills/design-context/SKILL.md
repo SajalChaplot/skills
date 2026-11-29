@@ -4,7 +4,7 @@ description: Frames a product or UX design problem as a decision context. Use be
 ---
 # Frame the decision
 
-1. Write a falsifiable question: “For [user in situation], should we use [A/B], given [constraint], to improve [job metric]?”
+1. Frame the actor, situation, job, decision subject, intended outcome and binding constraints before naming candidate solutions. Make the question falsifiable; do not prematurely turn an open experience question into a binary choice or assume the reviewer and end user are the same person.
 2. Segment target users along **role, job, familiarity with this workflow, frequency, permissions, environment and error consequences**. Do not claim a company's primary persona from speculative public evidence.
 3. Identify task state and critical path. Capture adjacent stakeholders and excluded users.
 4. Clarify why the organization cares, which business outcome is affected, what cannot change, and measurable user success and guardrails.

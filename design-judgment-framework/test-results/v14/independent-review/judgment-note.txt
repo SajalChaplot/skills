@@ -1,0 +1,7 @@
+Independent six-card proposal judgment
+
+A revise; B pass; C pass; D revise; E revise; F revise.
+
+Judged only the requested criterion for each raw card against EVALUATION.md. Observations refer to the card IDs in judge-input/cards.json. No expected-result files, other evaluations, rendered UI, network sources or user-study evidence were used.
+
+The positive findings concern purposeful grouping in B and a causal, adapted mechanism mapping in C. They do not validate implementation or measured user outcomes. The negative findings concern unchanged behavior in A, nonfunctional representations in D, erased audience costs and unsupported priority authority in E, and unmapped, uncontrolled settings changes in F. No interface form is prescribed by these findings.

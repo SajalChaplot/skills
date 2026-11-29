@@ -1,0 +1,11 @@
+{
+  "id": "prototype-flaw-1",
+  "stage": "journeys",
+  "artifact_version": 1,
+  "decision_id": "journeys",
+  "reason": "Prototype walkthrough contradicts the selected journey assumption.",
+  "contradiction": "Users must inspect date availability before creating the plan; prototype omits it. Authored scenario, not observed study.",
+  "risk": "low",
+  "constraints": "clear",
+  "tool_calls_since_last": 2
+}

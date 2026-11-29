@@ -1,0 +1,1221 @@
+{
+  "project_id": "travel-demo",
+  "title": "Travel Planner · Design review",
+  "version": 1,
+  "domain": "general product design",
+  "project_status": "provisional",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Organization policy",
+      "group": "Setup",
+      "artifacts": [
+        {
+          "id": "policy",
+          "title": "Policy and approval boundary",
+          "summary": "Adjusting controls creates a new proposal. Organization changes always require explicit human approval.",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "context",
+          "decision_id": "context",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "org_policy",
+              "policy": {
+                "schema_version": "1.3",
+                "id": "sample-org",
+                "version": "1.0.0",
+                "organization": "Synthetic demonstration organization",
+                "context": "general product design",
+                "parameters": [
+                  {
+                    "id": "focus",
+                    "definition": "Reduce competition with the current task",
+                    "weight": 85,
+                    "rationale": "Illustrative proposal emphasizing primary task continuity."
+                  },
+                  {
+                    "id": "control",
+                    "definition": "Understand, inspect and reverse consequential changes",
+                    "weight": 75,
+                    "rationale": "Illustrative proposal preserving informed decisions."
+                  },
+                  {
+                    "id": "delight",
+                    "definition": "Considerate feedback at meaningful moments",
+                    "weight": 35,
+                    "rationale": "Illustrative suggestion; subject to approval and usability guardrails."
+                  }
+                ],
+                "principles": [
+                  {
+                    "id": "progressive",
+                    "rule": "Reveal secondary detail when needed while preserving essential decision information",
+                    "contexts": [
+                      "*"
+                    ],
+                    "exceptions": [
+                      "Never hide critical risk, authorization or required decision context"
+                    ],
+                    "parameters": {
+                      "focus": 1,
+                      "control": 0.3
+                    },
+                    "source_ids": [
+                      "details"
+                    ],
+                    "rationale": "Published component precedent, conditionally transferred."
+                  },
+                  {
+                    "id": "inspect",
+                    "rule": "Provide a review and correction path before consequential commitment",
+                    "contexts": [
+                      "*"
+                    ],
+                    "exceptions": [
+                      "For trivial reversible edits, immediate action plus undo may fit better"
+                    ],
+                    "parameters": {
+                      "control": 1,
+                      "focus": 0.2
+                    },
+                    "source_ids": [
+                      "answers"
+                    ],
+                    "rationale": "Reviewability supports informed control; not a universal extra confirmation step."
+                  },
+                  {
+                    "id": "feedback",
+                    "rule": "Acknowledge progress with understandable, considerate feedback",
+                    "contexts": [
+                      "*"
+                    ],
+                    "exceptions": [
+                      "Avoid distracting motion; honor reduced-motion preferences"
+                    ],
+                    "parameters": {
+                      "delight": 1,
+                      "control": 0.3
+                    },
+                    "source_ids": [
+                      "org"
+                    ],
+                    "rationale": "Organization hypothesis, not externally validated delight research."
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": "keyboard",
+                    "rule": "Critical tasks must be keyboard operable with visible focus",
+                    "verification": "Keyboard walkthrough including dialogs and failure recovery",
+                    "source_ids": [
+                      "focus-visible"
+                    ]
+                  },
+                  {
+                    "id": "external",
+                    "rule": "Prototype actions must be simulated; external publication needs separate authorization",
+                    "verification": "No network writes or production side effects",
+                    "source_ids": [
+                      "org"
+                    ]
+                  }
+                ],
+                "precedents": [
+                  {
+                    "id": "gov-details",
+                    "principle_ids": [
+                      "progressive"
+                    ],
+                    "source_ids": [
+                      "details"
+                    ],
+                    "context": "Secondary contextual help in a service",
+                    "transfer_rule": "Use disclosure for secondary information when task-critical content stays visible.",
+                    "limitations": "Does not establish users of this product prefer disclosure."
+                  },
+                  {
+                    "id": "gov-review",
+                    "principle_ids": [
+                      "inspect"
+                    ],
+                    "source_ids": [
+                      "answers"
+                    ],
+                    "context": "Review form answers before submission",
+                    "transfer_rule": "Offer inspection and correction for consequential input.",
+                    "limitations": "Do not add confirmations to every reversible micro-action."
+                  }
+                ],
+                "allowed_project_overrides": [
+                  "focus",
+                  "delight"
+                ],
+                "collaboration": "autonomous",
+                "autonomy_initiative": 40,
+                "governance": {
+                  "risk_ceiling": 0.4,
+                  "minimum_confidence": 0.7
+                },
+                "budgets": {
+                  "per_decision": 2,
+                  "total_rework": 12,
+                  "max_stagnant_cycles": 2,
+                  "max_tool_calls": 100,
+                  "max_minutes": 60
+                },
+                "locked_journey": [],
+                "unresolved_conflicts": [],
+                "approval": {
+                  "status": "approved",
+                  "actor_type": "human",
+                  "actor": "SYNTHETIC TEST FIXTURE",
+                  "digest": "92e18b4175cc25a4b07cf6c196dbddc820b89f98d9de514baf3c5c79118e468b",
+                  "statement": "I approve sample-org@1.0.0 sha256:92e18b4175cc25a4b07cf6c196dbddc820b89f98d9de514baf3c5c79118e468b",
+                  "approved_at": "2026-11-28T19:15:23.676071+00:00",
+                  "fixture_only": true
+                },
+                "sources": [
+                  {
+                    "id": "details",
+                    "title": "GOV.UK Details guidance",
+                    "locator": "https://design-system.service.gov.uk/components/details/",
+                    "kind": "reported",
+                    "limitations": "Published component guidance; not proof of outcomes for this product. Important information must remain visible.",
+                    "recorded_at": "2026-11-29"
+                  },
+                  {
+                    "id": "answers",
+                    "title": "GOV.UK Check answers pattern",
+                    "locator": "https://design-system.service.gov.uk/patterns/check-answers/",
+                    "kind": "reported",
+                    "limitations": "Government form precedent. Transfer to other domains is a hypothesis.",
+                    "recorded_at": "2026-11-29"
+                  },
+                  {
+                    "id": "focus-visible",
+                    "title": "W3C Focus Visible explanation",
+                    "locator": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+                    "kind": "reported",
+                    "limitations": "Supports visible keyboard focus; does not certify overall accessibility.",
+                    "recorded_at": "2026-11-29"
+                  },
+                  {
+                    "id": "org",
+                    "title": "Synthetic organization brief",
+                    "locator": "examples/v13/organization.md",
+                    "kind": "org_document",
+                    "limitations": "Authored example. Not a real organization policy or user research.",
+                    "recorded_at": "2026-11-29"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "title": "Brief & evidence",
+      "group": "Setup",
+      "artifacts": [
+        {
+          "id": "brief",
+          "title": "Travel Planner · Design review",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "context",
+          "decision_id": "context",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Synthetic acceptance example: design a planning app from sample trip rows. Trip history establishes past records, not user goals, preferences, pain points or validated UX outcomes. Primary journey selection does not remove editing or reuse from future product scope."
+            },
+            {
+              "type": "callout",
+              "heading": "Evidence boundary",
+              "text": "Synthetic acceptance example; no user research or measured outcomes are claimed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journeys",
+      "title": "Journey exploration",
+      "group": "Design",
+      "artifacts": [
+        {
+          "id": "journeys",
+          "title": "Journey exploration",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "journeys",
+          "decision_id": "journeys",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "callout",
+              "heading": "Agent selected",
+              "text": "Preferred: Plan a new trip · Next: prototype and validate. Scores are estimates. You can challenge this choice in the review notes."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Alternative",
+                "Estimated fit /100",
+                "Trade-off",
+                "Next step"
+              ],
+              "rows": [
+                [
+                  "Plan a new trip",
+                  "88.4",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ],
+                [
+                  "Reuse a previous trip",
+                  "67.2",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ],
+                [
+                  "Arrange saved places",
+                  "64.5",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Sensitivity",
+              "text": "No winner change in the limited ±10 single-parameter probe; this is not exhaustive."
+            },
+            {
+              "type": "steps",
+              "title": "Plan a new trip",
+              "steps": [
+                "Choose destination",
+                "Review trip details",
+                "Create draft itinerary"
+              ]
+            },
+            {
+              "type": "steps",
+              "title": "Reuse a previous trip",
+              "steps": [
+                "Choose past trip",
+                "Adapt details",
+                "Review copied itinerary"
+              ]
+            },
+            {
+              "type": "steps",
+              "title": "Arrange saved places",
+              "steps": [
+                "Collect places",
+                "Arrange schedule",
+                "Review itinerary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "title": "Information architecture",
+      "group": "Design",
+      "artifacts": [
+        {
+          "id": "ia",
+          "title": "Information architecture",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "ia",
+          "decision_id": "ia",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "callout",
+              "heading": "Agent selected",
+              "text": "Preferred: Trip-centered structure · Next: prototype and validate. Scores are estimates. You can challenge this choice in the review notes."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Alternative",
+                "Estimated fit /100",
+                "Trade-off",
+                "Next step"
+              ],
+              "rows": [
+                [
+                  "Trip-centered structure",
+                  "88.4",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ],
+                [
+                  "Activity library structure",
+                  "67.2",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Sensitivity",
+              "text": "No winner change in the limited ±10 single-parameter probe; this is not exhaustive."
+            },
+            {
+              "type": "ia",
+              "variants": [
+                {
+                  "title": "Trip-centered structure",
+                  "summary": "Group destination, details and schedule under one trip.",
+                  "nodes": [
+                    {
+                      "label": "Trips",
+                      "depth": 0
+                    },
+                    {
+                      "label": "Destination",
+                      "depth": 1
+                    },
+                    {
+                      "label": "Trip details",
+                      "depth": 1
+                    },
+                    {
+                      "label": "Itinerary",
+                      "depth": 1
+                    }
+                  ]
+                },
+                {
+                  "title": "Activity library structure",
+                  "summary": "Organize reusable activities across trips, increasing cross-object navigation.",
+                  "nodes": [
+                    {
+                      "label": "Library",
+                      "depth": 0
+                    },
+                    {
+                      "label": "Places",
+                      "depth": 1
+                    },
+                    {
+                      "label": "Activities",
+                      "depth": 1
+                    },
+                    {
+                      "label": "Trips",
+                      "depth": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concepts",
+      "title": "Concept comparison",
+      "group": "Design",
+      "artifacts": [
+        {
+          "id": "concepts",
+          "title": "Concept comparison",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "concepts",
+          "decision_id": "concepts",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "callout",
+              "heading": "Agent selected",
+              "text": "Preferred: Guided planner · Next: prototype and validate. Scores are estimates. You can challenge this choice in the review notes."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Alternative",
+                "Estimated fit /100",
+                "Trade-off",
+                "Next step"
+              ],
+              "rows": [
+                [
+                  "Guided planner",
+                  "88.4",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ],
+                [
+                  "Planning workspace",
+                  "74.3",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ],
+                [
+                  "Timeline composer",
+                  "71.6",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ],
+                [
+                  "Collection board",
+                  "64.5",
+                  "Estimated advantages require user validation; no outcome improvement is claimed.",
+                  "prototype and validate"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Sensitivity",
+              "text": "No winner change in the limited ±10 single-parameter probe; this is not exhaustive."
+            },
+            {
+              "type": "wireframes",
+              "screens": [
+                {
+                  "name": "Guided planner",
+                  "app": "Travel planner",
+                  "heading": "Choose destination",
+                  "nav": [
+                    "Trips",
+                    "Details",
+                    "Itinerary"
+                  ],
+                  "cards": [
+                    {
+                      "title": "Destination",
+                      "detail": "One primary decision per step with a review path."
+                    }
+                  ],
+                  "controls": "stepwise wizard",
+                  "action": "Continue",
+                  "rationale": "One primary decision per step with a review path."
+                },
+                {
+                  "name": "Planning workspace",
+                  "app": "Travel planner",
+                  "heading": "Review trip details",
+                  "nav": [
+                    "Trips",
+                    "Details",
+                    "Itinerary"
+                  ],
+                  "cards": [
+                    {
+                      "title": "Trip details",
+                      "detail": "All trip details remain editable in a persistent workspace."
+                    },
+                    {
+                      "title": "Activities",
+                      "detail": "All trip details remain editable in a persistent workspace."
+                    },
+                    {
+                      "title": "Schedule",
+                      "detail": "All trip details remain editable in a persistent workspace."
+                    }
+                  ],
+                  "controls": "simultaneous editable panels",
+                  "action": "Review itinerary",
+                  "rationale": "All trip details remain editable in a persistent workspace."
+                },
+                {
+                  "name": "Timeline composer",
+                  "app": "Travel planner",
+                  "heading": "Create draft itinerary",
+                  "nav": [
+                    "Trips",
+                    "Details",
+                    "Itinerary"
+                  ],
+                  "cards": [
+                    {
+                      "title": "Trip details",
+                      "detail": "Organize activities along a time-ordered sequence."
+                    },
+                    {
+                      "title": "Activities",
+                      "detail": "Organize activities along a time-ordered sequence."
+                    },
+                    {
+                      "title": "Schedule",
+                      "detail": "Organize activities along a time-ordered sequence."
+                    }
+                  ],
+                  "controls": "direct sequence manipulation",
+                  "action": "Review itinerary",
+                  "rationale": "Organize activities along a time-ordered sequence."
+                },
+                {
+                  "name": "Collection board",
+                  "app": "Travel planner",
+                  "heading": "Choose destination",
+                  "nav": [
+                    "Saved places",
+                    "Collections",
+                    "Trip board"
+                  ],
+                  "cards": [
+                    {
+                      "title": "Trip details",
+                      "detail": "Gather items in collections before arranging a plan."
+                    },
+                    {
+                      "title": "Activities",
+                      "detail": "Gather items in collections before arranging a plan."
+                    },
+                    {
+                      "title": "Schedule",
+                      "detail": "Gather items in collections before arranging a plan."
+                    }
+                  ],
+                  "controls": "group and arrange objects",
+                  "action": "Review itinerary",
+                  "rationale": "Gather items in collections before arranging a plan."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "Why these decisions?",
+      "group": "Review",
+      "artifacts": [
+        {
+          "id": "journeys-j1",
+          "title": "Plan a new trip — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "journeys",
+          "decision_id": "journeys",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "5 · Goal-first sequence reduces competing tasks while retaining review.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "4 · Goal-first sequence reduces competing tasks while retaining review.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "4 · Goal-first sequence reduces competing tasks while retaining review.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "journeys-j2",
+          "title": "Reuse a previous trip — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "journeys",
+          "decision_id": "journeys",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "3 · Start from an existing plan then adapt dates and activities.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "4 · Start from an existing plan then adapt dates and activities.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "3 · Start from an existing plan then adapt dates and activities.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "journeys-j3",
+          "title": "Arrange saved places — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "journeys",
+          "decision_id": "journeys",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "3 · Organize places first, then build an ordered schedule.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "3 · Organize places first, then build an ordered schedule.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "4 · Organize places first, then build an ordered schedule.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ia-ia1",
+          "title": "Trip-centered structure — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "ia",
+          "decision_id": "ia",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "5 · Group destination, details and schedule under one trip.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "4 · Group destination, details and schedule under one trip.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "4 · Group destination, details and schedule under one trip.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ia-ia2",
+          "title": "Activity library structure — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "ia",
+          "decision_id": "ia",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "3 · Organize reusable activities across trips, increasing cross-object navigation.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "4 · Organize reusable activities across trips, increasing cross-object navigation.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "3 · Organize reusable activities across trips, increasing cross-object navigation.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concepts-c1",
+          "title": "Guided planner — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "concepts",
+          "decision_id": "concepts",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "5 · One primary decision per step with a review path.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "4 · One primary decision per step with a review path.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "4 · One primary decision per step with a review path.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concepts-c2",
+          "title": "Planning workspace — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "concepts",
+          "decision_id": "concepts",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "3 · All trip details remain editable in a persistent workspace.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "5 · All trip details remain editable in a persistent workspace.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "3 · All trip details remain editable in a persistent workspace.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concepts-c3",
+          "title": "Timeline composer — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "concepts",
+          "decision_id": "concepts",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "3 · Organize activities along a time-ordered sequence.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "4 · Organize activities along a time-ordered sequence.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "4 · Organize activities along a time-ordered sequence.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concepts-c4",
+          "title": "Collection board — Why this decision?",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "concepts",
+          "decision_id": "concepts",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Principle",
+                "Weights → priority",
+                "Fit /5 + rationale",
+                "Evidence IDs / policy source IDs"
+              ],
+              "rows": [
+                [
+                  "Reveal secondary detail when needed while preserving essential decision information",
+                  "{'focus': 85, 'control': 75} → 107.5",
+                  "3 · Gather items in collections before arranging a plan.",
+                  "hypothesis / details"
+                ],
+                [
+                  "Provide a review and correction path before consequential commitment",
+                  "{'control': 75, 'focus': 85} → 92.0",
+                  "3 · Gather items in collections before arranging a plan.",
+                  "hypothesis / answers"
+                ],
+                [
+                  "Acknowledge progress with understandable, considerate feedback",
+                  "{'delight': 35, 'control': 75} → 57.5",
+                  "4 · Gather items in collections before arranging a plan.",
+                  "hypothesis / org"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Risk, confidence and reconsideration",
+              "text": "{'evidence_confidence': 0.3, 'risk': 0.15, 'reversible': True, 'action_requires_approval': False, 'confidence_rationale': 'Only authored hypotheses support usability fit.', 'risk_rationale': 'Local simulated artifact with no production effects.', 'hard_constraint_violations': [], 'unknown_constraints': []}\nReconsider when: ['Observed task failures or conflicting evidence.']"
+            },
+            {
+              "type": "bullets",
+              "title": "Evidence records",
+              "items": [
+                "hypothesis · hypothesis · Candidate interaction fit is an authored hypothesis, not measured behavior. · examples/v13/travel.project.json · 2026-11-29 · Limits: Requires representative user testing."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prototype",
+      "title": "Clickable prototype",
+      "group": "Design",
+      "artifacts": [
+        {
+          "id": "prototype",
+          "title": "Guided planner",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "prototype",
+          "decision_id": "prototype",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "prototype",
+              "title": "Guided planner",
+              "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light\"><title>Interactive design prototype</title>\n<style>\n:root{color-scheme:light;--ink:#19252d;--secondary:#495963;--line:#ced8dd;--accent:#165a52;--focus:#0866bf}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f6f8f8;font:16px/1.6 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:hover{background:#edf3f2}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}header{padding:20px clamp(20px,5vw,64px);border-bottom:1px solid var(--line);background:#fff}header strong{font-size:20px}header p{margin:4px 0 0;color:var(--secondary);font-size:14px}.app{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1300px;margin:0 auto;min-height:80vh}nav{padding:32px 20px;border-right:1px solid var(--line)}nav button{display:block;width:100%;margin:4px 0;text-align:left;background:transparent;border:0;border-radius:6px;padding:10px 12px;color:var(--ink)}nav button[aria-current=step]{background:#e9f4f0;color:#104e45;font-weight:700}main{padding:clamp(24px,5vw,64px);min-width:0}h1{font-size:clamp(26px,4vw,42px);line-height:1.2;letter-spacing:-.03em;margin:0 0 18px}#body{color:var(--secondary);max-width:65ch;white-space:pre-line}.fields{max-width:560px}label{display:block;font-weight:650;margin:24px 0 6px}input{display:block;width:100%;padding:12px;border:1px solid #8a9da6;border-radius:6px;background:#fff;color:var(--ink);min-height:48px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0}button.action{background:#fff;border:1px solid #879eaa;border-radius:6px;padding:12px 18px;color:var(--ink);min-height:46px}button.action:first-child{background:var(--accent);color:#fff;border-color:var(--accent)}button.action:hover{filter:brightness(.95)}#message{color:#9e3035;font-weight:600}#state{font-size:14px;color:var(--secondary);margin:0 0 20px}footer{padding:20px;color:var(--secondary);font-size:13px;border-top:1px solid var(--line)}.timeline nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:12px;overflow:auto}.timeline .app{display:block}.timeline nav button{width:auto;min-width:140px}.board .app{grid-template-columns:280px minmax(0,1fr)}.board main{background:#e9f1ee}.workspace main{max-width:none}.workspace .fields{max-width:800px}::selection{background:#bcd6cd;color:#19252d}input{caret-color:var(--accent)}@media(max-width:650px){.app,.board .app{display:block}nav{display:flex;overflow:auto;border:0;padding:12px}nav button{min-width:130px;width:auto}main{padding:28px 20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n</style></head><body><header><strong id=\"appTitle\"></strong><p>Interactive prototype · simulated data and outcomes · no external actions</p></header><div class=\"app\"><nav aria-label=\"Prototype navigation\" id=\"nav\"></nav><main id=\"main\" tabindex=\"-1\"><p id=\"state\"></p><h1 id=\"title\" tabindex=\"-1\"></h1><p id=\"body\"></p><form id=\"form\" novalidate><div id=\"fields\" class=\"fields\"></div><p id=\"message\" role=\"alert\"></p><div id=\"actions\" class=\"actions\"></div></form><p id=\"announcement\" aria-live=\"polite\"></p></main></div><footer>Explore success, empty and failure states from the navigation. Submitted values stay in memory until Reset or page close. This is a review artifact.</footer>\n<script id=\"prototype-data\" type=\"application/json\">{\"title\": \"Guided planner\", \"layout\": \"guided\", \"start\": \"s0\", \"screens\": [{\"id\": \"s0\", \"title\": \"Choose destination\", \"body\": \"Guided planner: choose destination. This interaction illustrates the selected journey.\", \"state\": \"primary\", \"journey_step\": \"Choose destination\", \"fields\": [{\"id\": \"destination\", \"label\": \"Destination\", \"type\": \"text\", \"required\": true}], \"actions\": [{\"label\": \"Continue\", \"target\": \"s1\", \"kind\": \"submit\"}]}, {\"id\": \"s1\", \"title\": \"Review trip details\", \"body\": \"Guided planner: review trip details. This interaction illustrates the selected journey.\", \"state\": \"primary\", \"journey_step\": \"Review trip details\", \"fields\": [], \"actions\": [{\"label\": \"Continue\", \"target\": \"s2\", \"kind\": \"submit\"}, {\"label\": \"Back\", \"target\": \"s0\", \"kind\": \"navigate\"}]}, {\"id\": \"s2\", \"title\": \"Create draft itinerary\", \"body\": \"Guided planner: create draft itinerary. This interaction illustrates the selected journey.\", \"state\": \"primary\", \"journey_step\": \"Create draft itinerary\", \"fields\": [], \"actions\": [{\"label\": \"Generate preview\", \"target\": \"loading\", \"kind\": \"submit\"}, {\"label\": \"Back\", \"target\": \"s1\", \"kind\": \"navigate\"}]}, {\"id\": \"loading\", \"title\": \"Building your preview\", \"body\": \"A simulated request is in progress.\", \"state\": \"loading\", \"auto_target\": \"success\", \"actions\": [{\"label\": \"Cancel\", \"target\": \"s0\", \"kind\": \"navigate\"}]}, {\"id\": \"success\", \"title\": \"Your preview is ready\", \"body\": \"Review the simulated result. No booking, account change or external submission has occurred.\", \"state\": \"success\", \"actions\": [{\"label\": \"Edit details\", \"target\": \"s0\", \"kind\": \"navigate\"}, {\"label\": \"Simulate failure\", \"target\": \"error\", \"kind\": \"navigate\"}, {\"label\": \"Simulate empty results\", \"target\": \"empty\", \"kind\": \"navigate\"}]}, {\"id\": \"error\", \"title\": \"We could not load the preview\", \"body\": \"Your entered details are retained. Try again or return to edit them.\", \"state\": \"error\", \"actions\": [{\"label\": \"Try again\", \"target\": \"loading\", \"kind\": \"navigate\"}, {\"label\": \"Edit details\", \"target\": \"s0\", \"kind\": \"navigate\"}]}, {\"id\": \"empty\", \"title\": \"No matching results\", \"body\": \"Try a different destination or start a blank plan.\", \"state\": \"empty\", \"actions\": [{\"label\": \"Change details\", \"target\": \"s0\", \"kind\": \"navigate\"}, {\"label\": \"Reset prototype\", \"target\": \"s0\", \"kind\": \"reset\"}]}]}</script><script>\n'use strict';const spec=JSON.parse(document.getElementById('prototype-data').textContent),$=id=>document.getElementById(id);let values={},timer,current=spec.start;\nconst el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};document.body.className=spec.layout;document.title=spec.title+' · Prototype';$('appTitle').textContent=spec.title;\nfunction show(id,focus=true){clearTimeout(timer);current=id;const s=spec.screens.find(s=>s.id===id);$('title').textContent=s.title;$('body').textContent=s.body;$('state').textContent='State: '+s.state;$('message').textContent='';$('fields').replaceChildren();$('actions').replaceChildren();$('nav').replaceChildren();\nspec.screens.filter(x=>x.state!=='loading').forEach(x=>{const b=el('button',x.title);b.type='button';if(x.id===id)b.setAttribute('aria-current','step');b.onclick=()=>show(x.id);$('nav').append(b)});\n(s.fields||[]).forEach(f=>{const label=el('label',f.label+(f.required?' (required)':'')),input=el('input');input.id='field-'+f.id;input.name=f.id;input.type=f.type;input.required=!!f.required;input.value=values[f.id]||'';label.htmlFor=input.id;input.oninput=()=>{values[f.id]=input.value;input.removeAttribute('aria-invalid');$('message').textContent=''};$('fields').append(label,input)});\ns.actions.forEach(a=>{const b=el('button',a.label);b.type='button';b.className='action';b.onclick=()=>{if(a.kind==='submit'){const inputs=[...$('fields').querySelectorAll('input')],bad=inputs.find(i=>!i.checkValidity());if(bad){bad.setAttribute('aria-invalid','true');bad.setAttribute('aria-describedby','message');$('message').textContent='Enter a valid '+(s.fields.find(f=>f.id===bad.name)?.label||'value')+' to continue.';bad.focus();return}}if(a.kind==='reset')values={};show(a.target)};$('actions').append(b)});\n$('announcement').textContent=s.state==='loading'?'Working on this simulated request…':'';if(focus)$('title').focus();if(s.auto_target)timer=setTimeout(()=>show(s.auto_target),700)}\n$('form').onsubmit=e=>{e.preventDefault();$('actions button')?.click()};show(spec.start,false);\n</script></body></html>\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "Validation plan",
+      "group": "Review",
+      "artifacts": [
+        {
+          "id": "test-plan",
+          "title": "Next discriminating test",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "validation",
+          "decision_id": "validation",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Plan"
+              ],
+              "rows": [
+                [
+                  "test",
+                  "Compare guided planner with workspace on planning and correction tasks"
+                ],
+                [
+                  "users",
+                  "Representative new and experienced travelers; recruit before claiming findings"
+                ],
+                [
+                  "metric",
+                  "Unassisted completion and ability to correct destination"
+                ],
+                [
+                  "guardrails",
+                  "Keyboard completion, informed review, retained input on error"
+                ],
+                [
+                  "failure_criteria",
+                  "Critical path cannot be completed or corrected without help"
+                ],
+                [
+                  "owner",
+                  "Project designer"
+                ],
+                [
+                  "due_condition",
+                  "Before implementation commitment"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Decision & iteration history",
+      "group": "Review",
+      "artifacts": [
+        {
+          "id": "initial-run",
+          "title": "Initial autonomous comparison",
+          "summary": "",
+          "version": 1,
+          "review_status": "pending",
+          "origin_stage": "validation",
+          "decision_id": "validation",
+          "evidence_level": "synthetic_fixture",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Decision",
+                "Preferred",
+                "Status",
+                "Policy version"
+              ],
+              "rows": [
+                [
+                  "journeys",
+                  "j1",
+                  "agent_selected",
+                  "1.0.0"
+                ],
+                [
+                  "ia",
+                  "ia1",
+                  "agent_selected",
+                  "1.0.0"
+                ],
+                [
+                  "concepts",
+                  "c1",
+                  "agent_selected",
+                  "1.0.0"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Offline review exports structured feedback. A host agent must consume it, invoke the controller and regenerate dependent artifacts."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "workflow_history_section_id": "history",
+  "organization_policy_digest": "92e18b4175cc25a4b07cf6c196dbddc820b89f98d9de514baf3c5c79118e468b"
+}

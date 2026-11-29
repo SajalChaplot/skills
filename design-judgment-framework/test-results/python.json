@@ -1,0 +1,7 @@
+{
+  "tests_run": 102,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "scope": "48 original v1.2.1 regressions, 46 v1.3 checks, 8 connected-workbench tests"
+}

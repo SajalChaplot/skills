@@ -22,3 +22,7 @@ If the decision includes `ia_exploration`, select a validation method suitable f
 ## V1.2 feedback and publish hook
 
 After producing or materially revising this skill's output, publish a reviewable, versioned artifact with `design-artifact-workspace` (`scripts/workspace.py record`). The HTML navigation section is chosen for this project, not dictated by the skill name. Then evaluate material contradictions with `design-feedback-controller`. If an earlier assumption was invalidated, identify exact affected workflow stages, preserve evidence provenance, and follow the controller outcome. Do not automatically restart the entire workflow or exceed the configured iteration policy.
+
+## v1.4 evaluation layers
+
+Read references/EVALUATION.md at the framework root. Evaluate framing, alternatives, persona costs, complement/substitute choices, mechanism transfer and counterfactual sensitivity before evaluating a presentation. Then use rendered artifacts to test whether meaning, hierarchy and interaction faithfully express that reasoning. Fixtures check regression behavior; an independent review judges fitness; real user studies support user-outcome claims. Never merge those conclusions into one pass score.

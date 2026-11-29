@@ -1,5 +1,7 @@
 # Workspace redesign decision record · V1.2.1
 
+> Historical adapter decision: this records the v1.2.1 workspace choices, not a current default or proof that this family beats spatial/temporal/other interaction environments. New tasks use the v1.4 thinking protocol and their own evidence.
+
 ## Problem and reviewer jobs
 
 **Observed user feedback:** The first V1.2 workspace has accessibility/usability issues, including dropdown menu option contrast; images and visual artifacts cannot be enlarged. The target users are **product designers and PMs** who inspect research, choices, IA explorations and wireframes.

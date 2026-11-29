@@ -1,5 +1,7 @@
 # V1.2 project-defined artifact workspace
 
+> Adapter scope: this is the retained HTML document/workbench data contract. Its shell and section behavior apply only when choosing that renderer. They do not constrain v1.4 interaction exploration; see REVIEW_ENVIRONMENTS.md.
+
 ## Fixed shell, configurable sections
 
 Each project provides `projects/<project-id>.json` with an **ordered array of sections**. The HTML shell owns the responsive left navigation, top bar, review rail, accessible labels, exporting, printing and iteration-policy drawer. The **project manifest**, created and edited by the agent, owns the actual tabs. Do not hard-code research, IA, wireframes or problem brief as mandatory tabs.
@@ -105,3 +107,7 @@ Run `python3 scripts/ingest_reviews.py --project projects/my-project.json --revi
 The manifest and review-export schemas remain `1.2` to preserve compatibility. The HTML renderer now uses inline artifact review forms and a reusable accessible modal viewer. `image`, `ia`, `wireframes`, and multi-step `steps` blocks must expose a visible enlargement control. Image `alt` is required for meaningful content; captions and source/provenance should accompany illustrative or unvalidated visuals. Long tables receive a keyboard-focusable, labeled horizontal-scrolling region. The project controls the navigation, not the template. The native `select` and every `option` must remain high contrast in a light color scheme, and every input must have a visible, programmatically associated label. The mobile More disclosure keeps secondary operations discoverable.
 
 The HTML can preserve review notes locally and export them but does not execute agent feedback or update the configured policy automatically. Do not claim WCAG conformance from the template alone; inspect actual generated content in target browsers and screen readers.
+
+## v1.3.1 connected review projection
+
+The sections/artifacts JSON remains the storage and feedback contract. New projects render with scripts/workbench.py, which preserves the source manifest and links decisions to visuals, alternative references and provenance. The primary navigation is an outline of a continuous document. Read REVIEW_WORKBENCH.md for summary fields, reference behavior and regeneration. The original template remains available as full-record.html for deep records and policy configuration. Keep both generated HTML files together when sharing the full experience.

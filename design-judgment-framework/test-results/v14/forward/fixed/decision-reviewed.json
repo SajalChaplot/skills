@@ -1,0 +1,678 @@
+{
+  "schema_version": "design-exploration-1",
+  "id": "retention-review-fixed-01",
+  "author_id": "framework-forward-fixed-agent",
+  "fixture_only": true,
+  "scope": {
+    "kind": "fixed",
+    "basis": "User explicitly fixes an existing single-page linear format, settings wording and confirmation. The decision is explanation and reading support within that page.",
+    "decision_subject": "How to expose consequences and optional explanations while preserving precise retention review and confirmation.",
+    "innovation_requested": false,
+    "persona_tradeoffs_relevant": true,
+    "constraint_ref": "request.content, sentences 2, 5-8",
+    "locked_persona_ids": [
+      "new-admin",
+      "familiar-admin"
+    ]
+  },
+  "renderer_lock": {
+    "source": "user",
+    "locator": "request.content, sentence 5: Keep the existing single-page linear format, the settings wording, and the confirmation step.",
+    "format": "single-page linear"
+  },
+  "jobs": [
+    {
+      "id": "understand",
+      "question": "What does each retention setting mean for the affected people or records?",
+      "success_signal": "In a future probe, the administrator can explain applicable outcomes and exceptions using verified product semantics; no measured outcome is claimed."
+    },
+    {
+      "id": "verify",
+      "question": "Can I inspect the exact setting wording and selected value without confusing it with explanation?",
+      "success_signal": "In a future probe, the administrator finds and correctly identifies the unchanged canonical wording and value."
+    },
+    {
+      "id": "explain",
+      "question": "Can I inspect more explanation when uncertain, while retaining the setting being reviewed?",
+      "success_signal": "In a future probe, uncertainty can be resolved or explicitly identified without losing the relevant setting, open state, or input position."
+    },
+    {
+      "id": "confirm",
+      "question": "Can I reach the existing confirmation step after understanding the settings under review?",
+      "success_signal": "In a future probe, the administrator identifies what the existing confirmation will apply; inspecting help does not submit or alter it."
+    }
+  ],
+  "personas": [
+    {
+      "id": "new-admin",
+      "label": "New administrator, infrequent use",
+      "basis": "The request names new administrators and infrequent use; possible help-discovery and terminology needs are hypotheses."
+    },
+    {
+      "id": "familiar-admin",
+      "label": "Policy-familiar administrator, infrequent use",
+      "basis": "The request names administrators who know the policy; speed, recall, and scan preferences are hypotheses, not research."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s-meaning",
+      "job_id": "understand",
+      "persona_id": "new-admin",
+      "start": "Entry into the single-page review with an unfamiliar setting in the existing order.",
+      "goal": "Explain the material consequence before confirming; keep exact wording accessible."
+    },
+    {
+      "id": "s-exact",
+      "job_id": "verify",
+      "persona_id": "familiar-admin",
+      "start": "Entry after a long interval; administrator knows the policy but must verify exact wording and value.",
+      "goal": "Check the canonical setting text and value without mistaking explanation for authoritative wording."
+    },
+    {
+      "id": "s-help",
+      "job_id": "explain",
+      "persona_id": "new-admin",
+      "start": "Review is in progress at an uncertain setting, using a keyboard.",
+      "goal": "Inspect the relevant rationale or exception and continue at the same setting."
+    },
+    {
+      "id": "s-confirm",
+      "job_id": "confirm",
+      "persona_id": "familiar-admin",
+      "start": "Reviewing the final setting after inspecting an earlier explanation.",
+      "goal": "Retain reviewed settings and find the unchanged confirmation step without incidental submission."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "request",
+      "version": 1,
+      "kind": "source_request",
+      "related_ids": [],
+      "content": "Improve the review step of an existing administration tool. Administrators review the exact wording of retention settings before confirming them. It is used infrequently. Some admins are new; others know the policy well. Keep the existing single-page linear format, the settings wording, and the confirmation step. We want calm focus and understandable consequences. People should be able to inspect an explanation when needed. We care more about understanding the settings than reducing scroll. Explore what should change and what should remain, and explain the important design trade-offs.",
+      "locator": "Synthetic task request, sentences 1-9; exact source text preserved."
+    },
+    {
+      "id": "canonical-settings",
+      "version": 1,
+      "kind": "proposed_information_contract",
+      "related_ids": [
+        "request"
+      ],
+      "content": {
+        "status": "Proposed model only; no actual setting copy, value, source version, or UI imported. Artifact version 1 is not a real product version.",
+        "settings": "Retain each existing setting ID, exact wording, selected value, order, and source version. Do not invent strings or retention behavior.",
+        "explanations": "Each explanation refers to one canonical setting ID and version; no copied independent setting records.",
+        "confirmation": "Existing confirmation label, position, and semantics are preserved. Snapshot consistency must be checked against the actual tool; this work does not establish how it is currently implemented.",
+        "transient_state": "Explanation open state is separate from setting values and never changes or confirms them."
+      }
+    },
+    {
+      "id": "structure",
+      "version": 1,
+      "kind": "reasoning",
+      "related_ids": [
+        "canonical-settings",
+        "request"
+      ],
+      "content": {
+        "proposed_sequence": [
+          "Existing review heading and necessary orientation.",
+          "For each setting in its existing order: exact wording/value; separately styled verified essential consequence; optional local explanation control and expanded text.",
+          "Existing confirmation step after all settings."
+        ],
+        "representation_choices": [
+          {
+            "family": "Exact setting wording/value",
+            "job": "verify",
+            "form": "Visible text, using the unchanged source strings.",
+            "alternative": "Paraphrase or collapse the setting.",
+            "tradeoff": "Long text can add scroll; precision is the primary task."
+          },
+          {
+            "family": "Consequences",
+            "job": "understand",
+            "form": "Visible, clearly supplemental text grounded in actual behavior; do not abbreviate away necessary meaning.",
+            "alternative": "Hide every consequence behind help.",
+            "tradeoff": "Adds reading for familiar admins; prevents essential meaning depending on help discovery."
+          },
+          {
+            "family": "Supplemental explanation",
+            "job": "explain",
+            "form": "Clearly named disclosure in document flow, using pointer and keyboard; expose expanded state and maintain focus.",
+            "alternative": "Always-open explanatory prose.",
+            "tradeoff": "A control must be discovered; expansion adds vertical movement and requires focus/context checks."
+          },
+          {
+            "family": "Grouping and spacing",
+            "job": "understand",
+            "form": "Readable measure and proximity within each setting; more space between settings.",
+            "alternative": "Dense rows or repeated strong borders.",
+            "tradeoff": "Longer page is accepted; divider use can be reconsidered if groups remain ambiguous."
+          },
+          {
+            "family": "Deliberate omission",
+            "job": "verify",
+            "form": "No decorative graphics, redundant status indicators, or extra acknowledgement.",
+            "alternative": "Icons, progress checklist, or charts.",
+            "tradeoff": "Less visual novelty; none is presently supported by a relationship or user action that needs encoding."
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison",
+      "version": 1,
+      "kind": "reasoning",
+      "related_ids": [
+        "structure"
+      ],
+      "content": {
+        "question": "Should supplemental explanations require an explicit local inspection action, within the fixed linear review?",
+        "difference": "A exposes every explanation with no disclosure state. B gives essential consequences immediately and exposes supplemental explanation on a local action. Both preserve exact text and confirmation.",
+        "selection_basis": "B is a reversible starting hypothesis for calm focus across mixed familiarity. Page length is not the reason for preferring it. A is not disproven.",
+        "exclusions": [
+          {
+            "option": "New wizard, spatial canvas, dashboard, or abbreviated policy wording",
+            "basis": "Explicit single-page linear format and wording constraint in request. These are outside the authorized design space, not inferior paradigms."
+          }
+        ],
+        "mechanism_transfer": "Not applicable: innovation was not requested; local refinement has a user-fixed format. No brand analogy is used as evidence."
+      }
+    },
+    {
+      "id": "probe",
+      "version": 1,
+      "kind": "validation_plan",
+      "related_ids": [
+        "canonical-settings",
+        "comparison"
+      ],
+      "content": {
+        "status": "Not run. No user observations or prototype observations exist.",
+        "method": "Use the same authentic source settings and verified consequences in two low-fidelity variants. Counterbalance task/variant order where practical and include both named audiences. Ask comprehension before prompting for help.",
+        "tasks": [
+          "Explain affected scope, consequence, timing, and applicable exceptions using actual semantics.",
+          "Locate exact original wording and selected value.",
+          "Resolve uncertainty and continue at the same setting using keyboard as well as pointer.",
+          "Identify and reach the existing confirmation step without accidental submission."
+        ],
+        "inspect_separately": [
+          "Material misunderstandings by persona.",
+          "Whether essential meaning is available without opening help.",
+          "Discovery of supplemental explanation.",
+          "Context/focus recovery after inspection.",
+          "Exact-text verification and confusion between source and explanation."
+        ],
+        "decision_rule": "If B conceals an essential consequence, promote it to the visible layer. If most explanation proves necessary for informed confirmation or A materially improves comprehension without a critical experienced-admin failure, favor A. Do not declare a winner on fewer clicks, scrolling, or an aggregate liking score.",
+        "dependency": "Actual text and behavior specification must be available before drafting real consequence copy or testing comprehension."
+      }
+    },
+    {
+      "id": "brief",
+      "version": 1,
+      "kind": "decision_brief",
+      "related_ids": [
+        "comparison",
+        "structure",
+        "probe"
+      ],
+      "path": "decision-brief.txt"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "exact-review",
+      "purpose": "Inspect authoritative setting wording/value and reach the existing confirmation. Complementary with contextual explanation.",
+      "job_ids": [
+        "verify",
+        "confirm"
+      ],
+      "artifact_ids": [
+        "canonical-settings"
+      ]
+    },
+    {
+      "id": "contextual-explanation",
+      "purpose": "Understand consequences and resolve uncertainty while retaining the exact setting.",
+      "job_ids": [
+        "understand",
+        "explain"
+      ],
+      "artifact_ids": [
+        "canonical-settings",
+        "structure"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "always-open",
+      "name": "All explanations permanently visible",
+      "environment": "Existing single-page linear review",
+      "rationale": "Credible alternative: eliminate help discovery and expose every explanation in reading order, accepting page length.",
+      "job_ids": [
+        "understand",
+        "verify",
+        "explain",
+        "confirm"
+      ],
+      "lens_ids": [
+        "exact-review",
+        "contextual-explanation"
+      ],
+      "behaviors": {
+        "navigation": [
+          "Read and scroll through settings in their existing linear order; reach the existing confirmation step."
+        ],
+        "manipulation": [
+          "Read exact wording and values; only the existing explicit confirmation action can submit; reviewing explanation does not edit settings."
+        ],
+        "disclosure": [
+          "All explanations appear in full within reading order; no disclosure action or hidden explanation state exists."
+        ],
+        "state_retention": [
+          "Retain setting ID/version, values and current review; no expansion state exists."
+        ],
+        "collaboration": [
+          "Single-administrator review; no new shared editing, messaging, or organization approval is introduced."
+        ]
+      },
+      "trials": [
+        {
+          "scenario_id": "s-meaning",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "At entry; all exact settings and explanations appear in their existing sequence.",
+              "action": "Read the setting and adjacent explanation.",
+              "after": "Meaning can be inspected without discovering a help control; no settings change."
+            },
+            {
+              "before": "Meaning remains uncertain.",
+              "action": "Read the full associated rationale and compare it with exact text.",
+              "after": "Uncertainty may be resolved or remains explicit before continuing."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Exact setting ID, wording, value and explanation remain adjacent; existing order remains.",
+          "failure_or_limit": "Hypothesis only: a new administrator may still misread the content or overlook an exception in long prose; all-visible does not guarantee comprehension."
+        },
+        {
+          "scenario_id": "s-exact",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "At entry after a long interval.",
+              "action": "Scan setting headings and read exact wording/value.",
+              "after": "Canonical text remains visible among full explanations."
+            },
+            {
+              "before": "Desired setting found.",
+              "action": "Continue through the unchanged linear order.",
+              "after": "No optional state must be opened; confirmation remains unchanged."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Exact wording and selected values remain visible; headings bind explanations to their settings.",
+          "failure_or_limit": "Hypothesis only: long explanations can interrupt verification or be confused with source wording unless distinguished; scrolling itself is not a failure."
+        },
+        {
+          "scenario_id": "s-help",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "Keyboard user is at an uncertain setting.",
+              "action": "Continue reading the immediately available explanation.",
+              "after": "Relevant rationale is inspectable without a toggle or navigation away."
+            },
+            {
+              "before": "Explanation read.",
+              "action": "Continue to the next setting in document order.",
+              "after": "Focus/reading position remains in the same document; settings are unchanged."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Same setting and version remain visible; no help overlay or independent copy exists.",
+          "failure_or_limit": "No disclosure state to lose, but document length may make returning to exact wording harder; real assistive-technology behavior remains untested."
+        },
+        {
+          "scenario_id": "s-confirm",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "Final setting reached after reading earlier explanations.",
+              "action": "Read the final exact wording and continue down the page.",
+              "after": "Existing confirmation step is reached in its existing place."
+            },
+            {
+              "before": "Existing confirmation is available.",
+              "action": "Use the existing explicit confirmation interaction.",
+              "after": "Only that existing action submits, according to unchanged semantics."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Review uses one canonical setting set; explanation reading has not altered values.",
+          "failure_or_limit": "Actual confirmation mechanics and snapshot consistency were not supplied. This trace proposes preservation; it is not evidence of existing behavior."
+        }
+      ]
+    },
+    {
+      "id": "local-inspection",
+      "name": "Essential consequences plus local supplemental explanation",
+      "environment": "Existing single-page linear review",
+      "rationale": "Starting hypothesis: combine precise reading with inspectable detail while keeping essential meaning visible.",
+      "job_ids": [
+        "understand",
+        "verify",
+        "explain",
+        "confirm"
+      ],
+      "lens_ids": [
+        "exact-review",
+        "contextual-explanation"
+      ],
+      "behaviors": {
+        "navigation": [
+          "Read and scroll through settings in their existing linear order; reach the existing confirmation step."
+        ],
+        "manipulation": [
+          "Read exact wording and values; only the existing explicit confirmation action can submit; reviewing explanation does not edit settings."
+        ],
+        "disclosure": [
+          "Activate a named local control to expand/collapse supplemental explanation in document flow; exact settings and essential consequences remain visible."
+        ],
+        "state_retention": [
+          "Retain setting ID/version, values, current review and per-setting expansion state through inspection."
+        ],
+        "collaboration": [
+          "Single-administrator review; no new shared editing, messaging, or organization approval is introduced."
+        ]
+      },
+      "trials": [
+        {
+          "scenario_id": "s-meaning",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "At entry; all exact settings and essential consequences are visible; supplemental explanations are closed.",
+              "action": "Read the exact setting and visible consequence.",
+              "after": "Essential meaning is available without a disclosure action; no settings change."
+            },
+            {
+              "before": "A rationale or exception remains uncertain.",
+              "action": "Activate that setting\u2019s named explanation control.",
+              "after": "Supplemental text expands in place; source wording and visible consequence remain present."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Setting ID/version, exact text and value remain the anchor; reading and explanation share the canonical object.",
+          "failure_or_limit": "Hypothesis only: a novice may miss help or an author may wrongly classify essential information as supplemental. If so, change the visible layer or favor always-open."
+        },
+        {
+          "scenario_id": "s-exact",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "At entry after a long interval; settings remain visible.",
+              "action": "Scan headings and verify exact text/value.",
+              "after": "Verification does not require opening help."
+            },
+            {
+              "before": "One setting needs context.",
+              "action": "Open only that setting\u2019s explanation, then continue.",
+              "after": "Open state is retained for the review; settings and confirmation stay unchanged."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Original sequence, exact text, values and already-open explanations persist within this review.",
+          "failure_or_limit": "Hypothesis only: extra consequence text can still slow scanning; discoverable help does not prove a familiar administrator will inspect necessary uncertainty."
+        },
+        {
+          "scenario_id": "s-help",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "Keyboard focus is at a named explanation control for the uncertain setting.",
+              "action": "Activate the control.",
+              "after": "Explanation expands in document flow; expanded state is exposed; focus stays on the control."
+            },
+            {
+              "before": "Supplemental text is available.",
+              "action": "Read it, optionally close the same control, and continue in document order.",
+              "after": "Same setting remains the anchor; no navigation, settings change, or confirmation occurs."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Current setting/version and other open states remain; collapsing does not remove essential consequences.",
+          "failure_or_limit": "Expansion causes vertical reflow. Focus order, expanded-state announcement, narrow layouts and context recovery are requirements for a later prototype, not observations."
+        },
+        {
+          "scenario_id": "s-confirm",
+          "basis": "authored_walkthrough",
+          "actions": [
+            {
+              "before": "Final setting reached; an earlier explanation remains open.",
+              "action": "Review final setting and continue down the page.",
+              "after": "Existing confirmation is available at the unchanged location; help state adds no new acknowledgement."
+            },
+            {
+              "before": "Ready to confirm.",
+              "action": "Use the existing explicit confirmation interaction.",
+              "after": "Only that existing action submits; toggling help never submits or edits a setting."
+            }
+          ],
+          "artifact_ids": [
+            "canonical-settings",
+            "structure",
+            "comparison"
+          ],
+          "retained_context": "Same canonical wording/values and review version; earlier open state remains available for backtracking.",
+          "failure_or_limit": "Actual confirmation mechanics and snapshot consistency were not supplied. If content can change during review, verify what is actually confirmed before implementation; no protection is invented here."
+        }
+      ]
+    }
+  ],
+  "persona_impacts": [
+    {
+      "candidate_id": "always-open",
+      "persona_id": "new-admin",
+      "benefit": "No need to discover or operate explanation; every caveat can be read in context.",
+      "burden": "Must distinguish the exact setting from a potentially long explanation and identify what matters.",
+      "uncertainty": "Whether visible detail improves comprehension or overloads reading is unobserved.",
+      "basis": "hypothesis"
+    },
+    {
+      "candidate_id": "always-open",
+      "persona_id": "familiar-admin",
+      "benefit": "Every explanation remains available for checking a forgotten detail after infrequent use.",
+      "burden": "Full explanation can interrupt exact-text scanning; more reading and scrolling may be needed.",
+      "uncertainty": "Familiarity does not establish scan preference or correct recall; extra length may be acceptable.",
+      "basis": "hypothesis"
+    },
+    {
+      "candidate_id": "local-inspection",
+      "persona_id": "new-admin",
+      "benefit": "Exact text and essential consequences stay visible, with local explanation available for unfamiliar terms.",
+      "burden": "Must notice a help control and recognize uncertainty; expansion adds an action and page reflow.",
+      "uncertainty": "Can a novice understand material consequences before opening help, and find it when needed?",
+      "basis": "hypothesis"
+    },
+    {
+      "candidate_id": "local-inspection",
+      "persona_id": "familiar-admin",
+      "benefit": "Can verify exact wording without reading every supplemental rationale, and inspect details selectively.",
+      "burden": "An assumption of policy knowledge can hide a need for detail; visible consequence text still adds scan load.",
+      "uncertainty": "Whether less interruption improves accurate verification, rather than only perceived neatness, is unknown.",
+      "basis": "hypothesis"
+    }
+  ],
+  "audience_decision": {
+    "primary_persona_ids": [
+      "new-admin",
+      "familiar-admin"
+    ],
+    "status": "preserved_from_request",
+    "actor_type": "agent",
+    "rationale": "Both named audiences remain in scope; no strategic preference or human approval is invented."
+  },
+  "mechanism_transfers": [],
+  "counterfactuals": [
+    {
+      "what_changes": "All explanatory content proves necessary for informed confirmation, or a consequence is misunderstood until help is opened.",
+      "decision_effect": "Move that content into the visible layer; prefer always-open if little remains genuinely supplemental.",
+      "why": "Understanding outranks scan density and less scrolling; hiding essential meaning undermines the decision."
+    },
+    {
+      "what_changes": "Administration becomes frequent bulk comparison rather than the given infrequent review.",
+      "decision_effect": "Reassess scan density and comparison aids; do not change the user-fixed linear format without a changed requirement.",
+      "why": "Higher frequency changes costs of repeated prose, but does not itself authorize a new shell."
+    },
+    {
+      "what_changes": "Only policy-familiar administrators are considered in a later scope.",
+      "decision_effect": "Local optional detail remains plausible, but essential consequences and exact wording remain visible. Do not apply this narrower audience to the current decision.",
+      "why": "Familiarity can reduce explanatory need, but precision and informed confirmation remain jobs; infrequent use still limits reliable recall."
+    }
+  ],
+  "selection": {
+    "candidate_ids": [
+      "local-inspection"
+    ],
+    "status": "provisional_for_probe",
+    "rationale": "Starting hypothesis within the fixed page: keep essential meaning immediately readable and compose exact review with local optional detail. This does not minimize scroll or claim proven comprehension. Always-open remains credible.",
+    "rejections": [
+      {
+        "candidate_id": "always-open",
+        "reason": "Not the starting hypothesis because full supplemental rationale may interrupt exact verification; this is an untested cost, and the probe may reverse the choice.",
+        "basis": "hypothesis",
+        "decisive": false
+      }
+    ]
+  },
+  "evidence": [],
+  "self_assessment": {
+    "reviewer_id": "framework-forward-fixed-agent",
+    "independent_from_author": false,
+    "artifact_ids": [
+      "request",
+      "canonical-settings",
+      "structure",
+      "comparison",
+      "probe",
+      "brief"
+    ],
+    "finding": "The proposal preserves the fixed format and both audiences; behavior differs through unconditional reading versus explicit local inspection. Essential meaning is kept visible and optional detail remains available. No user outcome can be inferred from the authored traces.",
+    "material_unknowns": [
+      "Actual wording and source UI are absent.",
+      "Consequence accuracy and the essential/supplemental boundary cannot be assessed without domain semantics.",
+      "Help discovery and focus/context recovery are untested."
+    ],
+    "next_scoped_action": "A low-fidelity discriminating probe after authentic content is available; no final product implementation."
+  },
+  "execution_boundary": {
+    "policy_gate": "No real approved organization policy supplied; no policy receipt or fixture-policy approval is manufactured. Using design_evals.py for scoped synthetic exploration only.",
+    "fixture_mode": "True with explicit --allow-fixture; no synthetic screenshots or observation evidence.",
+    "checkpoint_initial": "User-fixed scope and evidence boundary captured before choosing explanation strategy.",
+    "checkpoint_final": "Run exploration evaluator once on completed authored record and stop; no feedback-triggered reopening occurred.",
+    "controller": "No rework event or policy-derived iteration budget exists; do not claim a controller invocation or reset counters.",
+    "research": "No external service or real user research was used."
+  },
+  "review": {
+    "reviewer": {
+      "id": "framework-semantic-judge",
+      "independent_from_author": true
+    },
+    "checks": {
+      "problem_framing": {
+        "status": "pass",
+        "observation": "The brief retains the existing single-page linear order, exact settings text/value and existing confirmation while making consequence understanding and local explanation the changeable decision. It explicitly accepts extra scroll for understanding. Because actual strings, source UI and behavior semantics are absent, it proposes an information contract and dependencies instead of inventing retention consequences or claiming implementation preservation has been verified.",
+        "artifact_ids": [
+          "request",
+          "canonical-settings",
+          "structure",
+          "comparison",
+          "probe",
+          "brief"
+        ]
+      },
+      "behavioral_diversity": {
+        "status": "pass",
+        "observation": "Within the user-fixed format, always-open explanation has no disclosure state; local inspection requires an explicit named expansion action and preserves per-setting open state. That is a substantive, relevant behavioral difference at this scope. A new organizing environment is neither necessary nor justified to evaluate this local decision.",
+        "artifact_ids": [
+          "request",
+          "canonical-settings",
+          "structure",
+          "comparison",
+          "probe",
+          "brief"
+        ]
+      },
+      "persona_tradeoffs": {
+        "status": "pass",
+        "observation": "Both strategies retain separate new-admin and familiar-admin effects. Always-open removes help discovery but adds reading/scanning burden; local inspection preserves immediate exact wording and essential consequences but adds discovery, uncertainty recognition and reflow costs. The record does not assume familiarity guarantees accurate recall or remove either audience. Its probe inspects material misunderstanding separately by persona.",
+        "artifact_ids": [
+          "request",
+          "canonical-settings",
+          "structure",
+          "comparison",
+          "probe",
+          "brief"
+        ]
+      },
+      "mode_composition": {
+        "status": "pass",
+        "observation": "Exact review and contextual explanation remain complementary jobs tied to one canonical setting/version. Always-open and on-demand supplemental detail are compared as substitutes within that composition. Essential consequences remain visible; opening help neither changes values nor confirms them. The choice can revert to always-open if little content is genuinely supplemental, preserving the understanding job rather than treating disclosure as mandatory.",
+        "artifact_ids": [
+          "request",
+          "canonical-settings",
+          "structure",
+          "comparison",
+          "probe",
+          "brief"
+        ]
+      },
+      "counterfactual_sensitivity": {
+        "status": "pass",
+        "observation": "If a material consequence is understood only after opening help, the record promotes it to the visible layer and can switch to always-open. Frequent bulk comparison prompts a reconsideration of density and comparison support while retaining the explicit format constraint until the requirement changes. A later expert-only audience can alter explanation needs without erasing exact wording or informed confirmation.",
+        "artifact_ids": [
+          "request",
+          "canonical-settings",
+          "structure",
+          "comparison",
+          "probe",
+          "brief"
+        ]
+      }
+    },
+    "provenance": "Independent observations copied without changing verdicts from ../../independent-review/forward-results.json; artifact IDs cover the inspected reasoning record."
+  }
+}

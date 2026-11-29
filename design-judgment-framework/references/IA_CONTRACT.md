@@ -1,5 +1,7 @@
 # Information architecture exploration contract (V1.1 additive)
 
+> Compatibility scope: this retains the IA scorer/Explorer contract. Use its fields when invoking that adapter. Its fixed option counts or tree representations are not universal v1.4 requirements; select the information topology and exploration depth for the actual jobs and constraints.
+
 ## Scope
 
 Information architecture is distinct from page layout and visual hierarchy. IA covers **entities and relationships, content grouping, navigation and labeling, search/filtering, transitions, and task access**. A screen mockup with tabs does not demonstrate why those tabs are the right categories.

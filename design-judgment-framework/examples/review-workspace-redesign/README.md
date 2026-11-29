@@ -1,0 +1,1 @@
+This policy and decision record document the human-approved scope of this workspace redesign. They are evidence of the design process, not a preapproved organization policy for other projects. The UI content demonstration remains synthetic.

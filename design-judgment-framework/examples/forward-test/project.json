@@ -1,0 +1,1090 @@
+{
+  "id": "northstar-onboarding-forward-test",
+  "title": "Northstar onboarding · synthetic forward test",
+  "brief": "Create an autonomous developer onboarding concept from supplied rules, preserving policy approval and explicit uncertainty.",
+  "fixture_only": true,
+  "policy_ref": {
+    "id": "northstar-forward-test",
+    "version": "1.0.0",
+    "digest": "5a29922817494b4042c82850faabef6716f740723432a75a80a1c20d4eb57872"
+  },
+  "journey_strategy": "discover",
+  "locked_steps": [],
+  "journeys": {
+    "options": [
+      {
+        "id": "j1",
+        "name": "Start from a task",
+        "interaction_model": "guided-first-project",
+        "difference": "Follow name → settings review → simulated creation",
+        "rationale": "Follow name → settings review → simulated creation",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 5,
+            "rationale": "Follow name → settings review → simulated creation",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 4,
+            "rationale": "Follow name → settings review → simulated creation",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "user": "Developer new to Northstar",
+        "job": "Create a first project without unintended settings",
+        "entry": "Empty account",
+        "outcome": "Reviewable simulated project",
+        "steps": [
+          "Enter project settings",
+          "Review settings",
+          "Create simulated project"
+        ],
+        "failure_states": [
+          "Missing input",
+          "No template",
+          "Creation failure"
+        ],
+        "dependencies": [
+          "Runtime vocabulary",
+          "Local simulated settings"
+        ]
+      },
+      {
+        "id": "j2",
+        "name": "Start from a template",
+        "interaction_model": "template-first",
+        "difference": "Pick a runtime recipe, adapt defaults, then review",
+        "rationale": "Pick a runtime recipe, adapt defaults, then review",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 4,
+            "rationale": "Pick a runtime recipe, adapt defaults, then review",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 4,
+            "rationale": "Pick a runtime recipe, adapt defaults, then review",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "user": "Developer new to Northstar",
+        "job": "Create a first project without unintended settings",
+        "entry": "Empty account",
+        "outcome": "Reviewable simulated project",
+        "steps": [
+          "Choose template",
+          "Adapt defaults",
+          "Review and create"
+        ],
+        "failure_states": [
+          "Missing input",
+          "No template",
+          "Creation failure"
+        ],
+        "dependencies": [
+          "Runtime vocabulary",
+          "Local simulated settings"
+        ]
+      },
+      {
+        "id": "j3",
+        "name": "Import configuration",
+        "interaction_model": "configuration-import",
+        "difference": "Import configuration and resolve diagnostics before review",
+        "rationale": "Import configuration and resolve diagnostics before review",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 2,
+            "rationale": "Import configuration and resolve diagnostics before review",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 5,
+            "rationale": "Import configuration and resolve diagnostics before review",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "user": "Developer new to Northstar",
+        "job": "Create a first project without unintended settings",
+        "entry": "Empty account",
+        "outcome": "Reviewable simulated project",
+        "steps": [
+          "Import configuration",
+          "Resolve diagnostics",
+          "Review and create"
+        ],
+        "failure_states": [
+          "Missing input",
+          "No template",
+          "Creation failure"
+        ],
+        "dependencies": [
+          "Runtime vocabulary",
+          "Local simulated settings"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "h1",
+        "claim": "The proposed model may help novice developers complete and correct setup",
+        "kind": "hypothesis",
+        "locator": "authored forward-test design assumption",
+        "limitations": "No user study has been conducted",
+        "recorded_at": "2026-11-29"
+      }
+    ]
+  },
+  "ia": {
+    "options": [
+      {
+        "id": "ia1",
+        "name": "Task sequence",
+        "interaction_model": "step-sequence",
+        "difference": "Required setup steps are primary; reference material lives alongside them",
+        "rationale": "Required setup steps are primary; reference material lives alongside them",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 5,
+            "rationale": "Required setup steps are primary; reference material lives alongside them",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 4,
+            "rationale": "Required setup steps are primary; reference material lives alongside them",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "upstream_id": "j1",
+        "nodes": [
+          {
+            "label": "Setup",
+            "depth": 0
+          },
+          {
+            "label": "Settings",
+            "depth": 1
+          },
+          {
+            "label": "Review",
+            "depth": 1
+          },
+          {
+            "label": "Result",
+            "depth": 1
+          }
+        ]
+      },
+      {
+        "id": "ia2",
+        "name": "Project objects",
+        "interaction_model": "object-hub",
+        "difference": "A project hub groups runtime, credentials and environment as editable objects",
+        "rationale": "A project hub groups runtime, credentials and environment as editable objects",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 3,
+            "rationale": "A project hub groups runtime, credentials and environment as editable objects",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 5,
+            "rationale": "A project hub groups runtime, credentials and environment as editable objects",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "upstream_id": "j1",
+        "nodes": [
+          {
+            "label": "Project",
+            "depth": 0
+          },
+          {
+            "label": "Runtime",
+            "depth": 1
+          },
+          {
+            "label": "Credentials",
+            "depth": 1
+          },
+          {
+            "label": "Environment",
+            "depth": 1
+          }
+        ]
+      },
+      {
+        "id": "ia3",
+        "name": "Developer jobs",
+        "interaction_model": "job-index",
+        "difference": "An index groups create, import and learn jobs with shared reference",
+        "rationale": "An index groups create, import and learn jobs with shared reference",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 4,
+            "rationale": "An index groups create, import and learn jobs with shared reference",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 3,
+            "rationale": "An index groups create, import and learn jobs with shared reference",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "upstream_id": "j1",
+        "nodes": [
+          {
+            "label": "Create",
+            "depth": 0
+          },
+          {
+            "label": "Import",
+            "depth": 1
+          },
+          {
+            "label": "Learn",
+            "depth": 1
+          },
+          {
+            "label": "Reference",
+            "depth": 1
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "h1",
+        "claim": "The proposed model may help novice developers complete and correct setup",
+        "kind": "hypothesis",
+        "locator": "authored forward-test design assumption",
+        "limitations": "No user study has been conducted",
+        "recorded_at": "2026-11-29"
+      }
+    ]
+  },
+  "concepts": {
+    "options": [
+      {
+        "id": "c1",
+        "name": "Focused setup",
+        "interaction_model": "single-task-wizard",
+        "difference": "One task at a time with a summary and edit return",
+        "rationale": "One task at a time with a summary and edit return",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 5,
+            "rationale": "One task at a time with a summary and edit return",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 4,
+            "rationale": "One task at a time with a summary and edit return",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "upstream_id": "ia1",
+        "wireframe": {
+          "name": "Focused setup",
+          "app": "Northstar test",
+          "heading": "First project",
+          "nav": [
+            "Settings",
+            "Review",
+            "Result"
+          ],
+          "selected_nav": 0,
+          "controls": "Project name · runtime",
+          "cards": [
+            {
+              "title": "Review",
+              "detail": "Correct before creating"
+            }
+          ],
+          "action": "Create simulated project",
+          "rationale": "One task at a time with a summary and edit return"
+        },
+        "prototype": {
+          "title": "Focused setup — SIMULATED",
+          "layout": "guided",
+          "start": "settings",
+          "screens": [
+            {
+              "id": "settings",
+              "title": "Name your first project",
+              "body": "Choose a local project label. No project is actually created.",
+              "state": "primary",
+              "journey_step": "Enter project settings",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Project name",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Review settings",
+                  "target": "review",
+                  "kind": "submit"
+                },
+                {
+                  "label": "Browse templates",
+                  "target": "empty",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "title": "Review project settings",
+              "body": "Review the retained name. Use Edit to correct it before creation.",
+              "state": "primary",
+              "journey_step": "Review settings",
+              "actions": [
+                {
+                  "label": "Edit settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Create simulated project",
+                  "target": "loading",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Simulate service failure",
+                  "target": "error",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "loading",
+              "title": "Preparing preview",
+              "body": "Simulated local progress. No external request occurs.",
+              "state": "loading",
+              "journey_step": "Create simulated project",
+              "auto_target": "success",
+              "actions": [
+                {
+                  "label": "Cancel",
+                  "target": "review",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "empty",
+              "title": "No templates saved",
+              "body": "Create from settings instead, or return to your unfinished setup.",
+              "state": "empty",
+              "actions": [
+                {
+                  "label": "Return to settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "error",
+              "title": "Preview unavailable",
+              "body": "Your settings are retained. Retry the simulation or edit them.",
+              "state": "error",
+              "actions": [
+                {
+                  "label": "Retry",
+                  "target": "loading",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Edit settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "success",
+              "title": "Project preview ready",
+              "body": "This is a simulated result. No live resource exists.",
+              "state": "success",
+              "actions": [
+                {
+                  "label": "Review settings",
+                  "target": "review",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Start again",
+                  "target": "settings",
+                  "kind": "reset"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "c2",
+        "name": "Setup workbench",
+        "interaction_model": "persistent-summary",
+        "difference": "Editable settings share the screen with a persistent result summary",
+        "rationale": "Editable settings share the screen with a persistent result summary",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 3,
+            "rationale": "Editable settings share the screen with a persistent result summary",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 5,
+            "rationale": "Editable settings share the screen with a persistent result summary",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "upstream_id": "ia1",
+        "wireframe": {
+          "name": "Setup workbench",
+          "app": "Northstar test",
+          "heading": "First project",
+          "nav": [
+            "Settings",
+            "Review",
+            "Result"
+          ],
+          "selected_nav": 0,
+          "controls": "Project name · runtime",
+          "cards": [
+            {
+              "title": "Review",
+              "detail": "Correct before creating"
+            }
+          ],
+          "action": "Create simulated project",
+          "rationale": "Editable settings share the screen with a persistent result summary"
+        },
+        "prototype": {
+          "title": "Setup workbench — SIMULATED",
+          "layout": "workspace",
+          "start": "settings",
+          "screens": [
+            {
+              "id": "settings",
+              "title": "Name your first project",
+              "body": "Choose a local project label. No project is actually created.",
+              "state": "primary",
+              "journey_step": "Enter project settings",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Project name",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Review settings",
+                  "target": "review",
+                  "kind": "submit"
+                },
+                {
+                  "label": "Browse templates",
+                  "target": "empty",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "title": "Review project settings",
+              "body": "Review the retained name. Use Edit to correct it before creation.",
+              "state": "primary",
+              "journey_step": "Review settings",
+              "actions": [
+                {
+                  "label": "Edit settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Create simulated project",
+                  "target": "loading",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Simulate service failure",
+                  "target": "error",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "loading",
+              "title": "Preparing preview",
+              "body": "Simulated local progress. No external request occurs.",
+              "state": "loading",
+              "journey_step": "Create simulated project",
+              "auto_target": "success",
+              "actions": [
+                {
+                  "label": "Cancel",
+                  "target": "review",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "empty",
+              "title": "No templates saved",
+              "body": "Create from settings instead, or return to your unfinished setup.",
+              "state": "empty",
+              "actions": [
+                {
+                  "label": "Return to settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "error",
+              "title": "Preview unavailable",
+              "body": "Your settings are retained. Retry the simulation or edit them.",
+              "state": "error",
+              "actions": [
+                {
+                  "label": "Retry",
+                  "target": "loading",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Edit settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "success",
+              "title": "Project preview ready",
+              "body": "This is a simulated result. No live resource exists.",
+              "state": "success",
+              "actions": [
+                {
+                  "label": "Review settings",
+                  "target": "review",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Start again",
+                  "target": "settings",
+                  "kind": "reset"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "c3",
+        "name": "Milestone setup",
+        "interaction_model": "milestone-timeline",
+        "difference": "An ordered milestone list exposes progress and lets developers revisit completed steps",
+        "rationale": "An ordered milestone list exposes progress and lets developers revisit completed steps",
+        "tradeoffs": [
+          "Estimated fit requires comparative task validation; no measured advantage."
+        ],
+        "assumptions": [
+          "New developers can identify a project name and runtime."
+        ],
+        "reconsider_when": [
+          "A task walkthrough shows required settings are missed or correction loses data."
+        ],
+        "constraint_checks": {
+          "review": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "keyboard": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          },
+          "simulated": {
+            "status": "pass",
+            "rationale": "Authored simulated structure includes summary/correction and keyboard actions; browser verification remains."
+          }
+        },
+        "principle_fits": {
+          "next": {
+            "score": 4,
+            "rationale": "An ordered milestone list exposes progress and lets developers revisit completed steps",
+            "evidence_ids": [
+              "h1"
+            ]
+          },
+          "correct": {
+            "score": 4,
+            "rationale": "An ordered milestone list exposes progress and lets developers revisit completed steps",
+            "evidence_ids": [
+              "h1"
+            ]
+          }
+        },
+        "assessment": {
+          "evidence_confidence": 0.45,
+          "risk": 0.1,
+          "reversible": true,
+          "action_requires_approval": false,
+          "confidence_rationale": "Authored interaction hypothesis only; no research participants.",
+          "risk_rationale": "Local simulated design artifact, no live side effects."
+        },
+        "upstream_id": "ia1",
+        "wireframe": {
+          "name": "Milestone setup",
+          "app": "Northstar test",
+          "heading": "First project",
+          "nav": [
+            "Settings",
+            "Review",
+            "Result"
+          ],
+          "selected_nav": 0,
+          "controls": "Project name · runtime",
+          "cards": [
+            {
+              "title": "Review",
+              "detail": "Correct before creating"
+            }
+          ],
+          "action": "Create simulated project",
+          "rationale": "An ordered milestone list exposes progress and lets developers revisit completed steps"
+        },
+        "prototype": {
+          "title": "Milestone setup — SIMULATED",
+          "layout": "timeline",
+          "start": "settings",
+          "screens": [
+            {
+              "id": "settings",
+              "title": "Name your first project",
+              "body": "Choose a local project label. No project is actually created.",
+              "state": "primary",
+              "journey_step": "Enter project settings",
+              "fields": [
+                {
+                  "id": "name",
+                  "label": "Project name",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Review settings",
+                  "target": "review",
+                  "kind": "submit"
+                },
+                {
+                  "label": "Browse templates",
+                  "target": "empty",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "review",
+              "title": "Review project settings",
+              "body": "Review the retained name. Use Edit to correct it before creation.",
+              "state": "primary",
+              "journey_step": "Review settings",
+              "actions": [
+                {
+                  "label": "Edit settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Create simulated project",
+                  "target": "loading",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Simulate service failure",
+                  "target": "error",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "loading",
+              "title": "Preparing preview",
+              "body": "Simulated local progress. No external request occurs.",
+              "state": "loading",
+              "journey_step": "Create simulated project",
+              "auto_target": "success",
+              "actions": [
+                {
+                  "label": "Cancel",
+                  "target": "review",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "empty",
+              "title": "No templates saved",
+              "body": "Create from settings instead, or return to your unfinished setup.",
+              "state": "empty",
+              "actions": [
+                {
+                  "label": "Return to settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "error",
+              "title": "Preview unavailable",
+              "body": "Your settings are retained. Retry the simulation or edit them.",
+              "state": "error",
+              "actions": [
+                {
+                  "label": "Retry",
+                  "target": "loading",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Edit settings",
+                  "target": "settings",
+                  "kind": "navigate"
+                }
+              ]
+            },
+            {
+              "id": "success",
+              "title": "Project preview ready",
+              "body": "This is a simulated result. No live resource exists.",
+              "state": "success",
+              "actions": [
+                {
+                  "label": "Review settings",
+                  "target": "review",
+                  "kind": "navigate"
+                },
+                {
+                  "label": "Start again",
+                  "target": "settings",
+                  "kind": "reset"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "h1",
+        "claim": "The proposed model may help novice developers complete and correct setup",
+        "kind": "hypothesis",
+        "locator": "authored forward-test design assumption",
+        "limitations": "No user study has been conducted",
+        "recorded_at": "2026-11-29"
+      }
+    ]
+  },
+  "validation_plan": {
+    "test": "Compare wizard and workbench on naming, reviewing and correcting a first project",
+    "users": "Developers new to this platform; no participants recruited",
+    "metric": "Unassisted task completion and successful correction",
+    "guardrails": "Keyboard completion, no unintended settings, retained values after retry",
+    "failure_criteria": "Any unrecoverable settings loss or inability to correct before creation",
+    "owner": "Design owner, assignment pending",
+    "due_condition": "Before production implementation"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "provisional_prototype",
+  "selected": {
+    "journeys": "j1",
+    "ia": "ia1",
+    "concepts": "c1"
+  },
+  "prototype_generated": true,
+  "fixture_only": true
+}

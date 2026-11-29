@@ -10,11 +10,25 @@ from pathlib import Path
 
 
 def ingest(project, export):
+    if not isinstance(project, dict) or not isinstance(export, dict):
+        raise ValueError('Project and review export must be JSON objects')
     if export.get('project_id') != project.get('project_id'):
         raise ValueError('Review project_id does not match project manifest')
+    reviews = export.get('reviews', {})
+    if not isinstance(reviews, dict):
+        raise ValueError('Review export reviews must be an object keyed by artifact')
     artifact_map={f"{s['id']}::{a['id']}":(s,a) for s in project['sections'] for a in s.get('artifacts',[])}
     triage=[]
-    for key, record in export.get('reviews', {}).items():
+    for key, record in reviews.items():
+        if not isinstance(record, dict):
+            raise ValueError('Each review record must be an object')
+        version = record.get('artifact_version')
+        if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+            raise ValueError('Review artifact_version must be a positive integer')
+        if record.get('status', 'pending') not in ('pending', 'reviewed', 'needs_revision'):
+            raise ValueError('Unknown review status')
+        if not isinstance(record.get('note', ''), str):
+            raise ValueError('Review note must be text')
         if key not in artifact_map:
             triage.append({'artifact_key':key,'state':'unknown_artifact','action':'investigate'})
             continue

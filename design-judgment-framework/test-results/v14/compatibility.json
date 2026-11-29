@@ -1,0 +1,42 @@
+{
+  "version": "1.4.0",
+  "prior_package_files_missing": [],
+  "v121_source_files_missing": [],
+  "core_scripts_byte_identical_to_v131": {
+    "policy.py": true,
+    "decision_engine.py": true,
+    "evaluate.py": true,
+    "evaluate_ia.py": true,
+    "feedback_controller.py": true,
+    "iteration.py": true,
+    "workspace.py": true,
+    "workbench.py": true,
+    "prototype.py": true,
+    "ingest_reviews.py": true,
+    "run_project.py": true
+  },
+  "prior_djf_helpers_ast_unchanged": true,
+  "prior_test_files_byte_identical": {
+    "test_engine.py": true,
+    "test_feedback_controller.py": true,
+    "test_ia.py": true,
+    "test_workbench.py": true,
+    "test_workspace_redesign.py": true,
+    "test_workspace.py": true,
+    "test_feedback_integration.py": true,
+    "test_v13.py": true
+  },
+  "nested_skill_folders": [
+    "design-artifact-workspace",
+    "design-context",
+    "design-domain-research",
+    "design-feedback-controller",
+    "design-governance",
+    "design-information-architecture",
+    "design-judgment",
+    "design-options",
+    "design-precedents",
+    "design-validation"
+  ],
+  "broken_documentation_links": []
+}

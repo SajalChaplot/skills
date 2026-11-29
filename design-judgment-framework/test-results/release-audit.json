@@ -1,0 +1,30 @@
+{
+  "version": "1.4.0",
+  "checked_on": "2026-11-29",
+  "python_version": "3.9.6",
+  "clean_extraction": true,
+  "python_tests_passed": 146,
+  "prior_tests_unchanged": 102,
+  "added_tests": 44,
+  "scenario_expectations_met": 34,
+  "scenario_count": 34,
+  "blind_judgment_expectations_met": 6,
+  "blind_judgment_card_count": 6,
+  "forward_reasoning_drafts_reviewed": 2,
+  "forward_author_completion": {
+    "fixed": "completed",
+    "open": "interrupted after saving draft; parent materialized saved script and adapted explicit deferral metadata"
+  },
+  "skill_metadata_validations": 11,
+  "documentation_links_valid": true,
+  "core_scripts_unchanged": 11,
+  "old_cli_helpers_preserved": true,
+  "new_cli_exploration_status": "ready_for_probe",
+  "unreviewed_decision_status": "needs_judgment",
+  "legacy_demo_and_regeneration": "executed successfully; see v14/cli-checks.json",
+  "archive_root": "design-judgment/",
+  "archive_integrity_and_manifest_hashes_verified": true,
+  "final_extracted_regression_rerun": true,
+  "browser_scope": "No new v1.4 browser/UI validation. Retained reports/captures are historical.",
+  "limitations": "Bounded synthetic coverage and independent authored-proposal review; no real-user outcomes, broad prevention rate, authenticated identity, new policy approval, installation or release authority."
+}
