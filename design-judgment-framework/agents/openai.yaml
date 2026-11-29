@@ -1,6 +1,0 @@
-interface:
-  display_name: "Design Judgment"
-  short_description: "Apply approved policy to evidence-aware design decisions"
-  default_prompt: "Use $design-judgment to configure or apply our approved design policy and make traceable design decisions."
-policy:
-  allow_implicit_invocation: true
