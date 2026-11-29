@@ -1,7 +1,0 @@
-Request provenance
-
-open-request.txt and fixed-request.txt preserve verbatim the corresponding TRIAL OPEN raw request and TRIAL FIXED raw request sections received in the forward-review assignment, including the supplied work-artifact locators. No wording from an earlier source request has been reconstructed. Exact earlier author-facing wording beyond these received sections was not supplied to this reviewer.
-
-The forward review was blind to parent evaluator outputs and expected results. The reviewer did not read parent conclusions, gold files, current evaluator outputs or other reviewer records. The supplied briefs include author statements about evaluation and its limits; those statements were inspected as part of the briefs, without opening the referenced evaluator output files. The review used the assignment requests, supplied proposal artifacts and EVALUATION.md.
-
-This provenance action does not re-review the proposals or change existing findings.
